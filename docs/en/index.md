@@ -60,6 +60,23 @@ specs:
   action:
     text: Review configuration
     link: /en/docs/configuration
+highlights:
+  eyebrow: By the numbers
+  title: What BMG brings to an event.
+  note: Figures from the service and event catalogues in src/data/, shown in three languages on the site.
+  items:
+    - value: "06"
+      label: Services
+      detail: From concept to promotion — used as one package or selected on their own.
+      link: /en/pages/services
+    - value: "15"
+      label: Events
+      detail: A dated archive with categories, locations, and related projects.
+      link: /en/pages/event
+    - value: "03"
+      label: Languages
+      detail: Indonesian, English, and Mandarin across every page.
+      link: /en/docs/multilanguage
 ---
 
 # BMG documentation

@@ -9,25 +9,31 @@
   --rp-c-brand-light: #7ea6f5;
   --rp-c-brand-lighter: #bcd2fb;
 
-  --rp-c-bg: #f7f8fa;             /* --color-paper */
+  /* BMG signature palette from favicon.svg + the app's design tokens. */
+  --docs-cream: #fffaf8;
+  --docs-navy: #173d78;
+  --docs-accent: #bd001a;
+  --docs-accent-soft: #ff8a95;
+
+  --rp-c-bg: var(--docs-cream);
   --rp-c-bg-alt: #ffffff;
-  --rp-c-bg-soft: #eef2f8;
-  --rp-c-bg-mute: #e3e9f2;
-  --rp-c-divider: #d8e0ec;
-  --rp-c-divider-light: #e7ecf4;
+  --rp-c-bg-soft: #f3efe9;
+  --rp-c-bg-mute: #e9e3e0;
+  --rp-c-divider: #e9e3e0;
+  --rp-c-divider-light: #f0ebe5;
   --rp-c-text-0: #060b17;         /* --color-ink-950 */
-  --rp-c-text-1: #0b1220;         /* --color-ink-900 */
+  --rp-c-text-1: var(--docs-navy);
   --rp-c-text-2: #33415c;
   --rp-c-text-3: #5c6a82;
   --rp-c-text-4: #5c6a82;
   --rp-c-link: var(--rp-c-brand);
 
-  --rp-home-background-bg: #f7f8fa;
+  --rp-home-background-bg: var(--docs-cream);
   --rp-home-feature-bg: #ffffff;
   --rp-home-feature-gap: 15px;
-  --rp-home-hero-secondary-color: #1f5fe0;
-  --rp-home-hero-title-bg: #2e6bec;
-  --rp-home-hero-title-color: #1f5fe0;
+  --rp-home-hero-secondary-color: var(--docs-accent);
+  --rp-home-hero-title-bg: var(--docs-navy);
+  --rp-home-hero-title-color: var(--docs-navy);
 
   --rp-font-family-base: Inter, sans-serif;
   --rp-font-family-heading: Sora, Inter, sans-serif;
@@ -43,12 +49,17 @@ html.dark {
   --rp-c-brand-light: #2e6bec;
   --rp-c-brand-lighter: #1f5fe0;
 
-  --rp-c-bg: #060b17;
-  --rp-c-bg-alt: #0b1220;
-  --rp-c-bg-soft: #111c31;
-  --rp-c-bg-mute: #16233b;
-  --rp-c-divider: #1e2c45;
-  --rp-c-divider-light: #1e2c45;
+  --docs-cream: #e7ecf4;
+  --docs-navy: #0e1c33;
+  --docs-accent: #ff6b7a;
+  --docs-accent-soft: #ffb3bb;
+
+  --rp-c-bg: #0b1220;
+  --rp-c-bg-alt: #111c31;
+  --rp-c-bg-soft: #16233b;
+  --rp-c-bg-mute: #1e2c45;
+  --rp-c-divider: #24334f;
+  --rp-c-divider-light: #24334f;
   --rp-c-text-0: #f7f8fa;
   --rp-c-text-1: #e7ecf4;
   --rp-c-text-2: #b8c4d8;
@@ -56,11 +67,11 @@ html.dark {
   --rp-c-text-4: #94a3bd;
   --rp-c-link: var(--rp-c-brand);
 
-  --rp-home-background-bg: #060b17;
-  --rp-home-feature-bg: #0b1220;
-  --rp-home-hero-secondary-color: #7ea6f5;
-  --rp-home-hero-title-bg: #2e6bec;
-  --rp-home-hero-title-color: #9dbcf8;
+  --rp-home-background-bg: #0b1220;
+  --rp-home-feature-bg: #111c31;
+  --rp-home-hero-secondary-color: var(--docs-accent);
+  --rp-home-hero-title-bg: var(--docs-navy);
+  --rp-home-hero-title-color: #dbe7ff;
 
   --rp-code-block-bg: #060b17;
 }
@@ -75,7 +86,8 @@ html.dark {
 
 .docs-hero__inner,
 .docs-index,
-.docs-stack {
+.docs-stack,
+.docs-highlights__inner {
   width: min(calc(100% - 2 * var(--docs-edge)), 72rem);
   margin-inline: auto;
 }
@@ -90,10 +102,17 @@ html.dark {
   color: var(--rp-c-text-3);
 }
 
+.docs-hero__mark {
+  width: 10px;
+  height: 10px;
+  background: var(--docs-accent);
+  transform: rotate(45deg);
+}
+
 .docs-hero__rule {
-  width: 40px;
-  height: 1px;
-  background: var(--rp-c-brand);
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--docs-navy), var(--docs-accent));
 }
 
 .docs-hero__title {
@@ -216,7 +235,7 @@ html.dark {
 .docs-index__num {
   font: 700 12px/1 var(--rp-font-family-base);
   letter-spacing: 0.08em;
-  color: var(--rp-c-brand);
+  color: var(--docs-accent);
 }
 
 .docs-index__name {
@@ -231,7 +250,7 @@ html.dark {
 
 .docs-index__arrow {
   justify-self: end;
-  color: var(--rp-c-brand);
+  color: var(--docs-accent);
 }
 
 @media (max-width: 760px) {
@@ -243,6 +262,10 @@ html.dark {
   .docs-index__detail {
     grid-column: 2 / -1;
   }
+
+  .docs-highlights__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Third home section: a two-column spec sheet. */
@@ -252,10 +275,22 @@ html.dark {
 }
 
 .docs-stack__head {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px 48px;
   align-items: end;
+}
+
+.docs-stack__stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--docs-accent);
+  color: var(--docs-accent);
+  font: 700 11px/1 var(--rp-font-family-base);
+  letter-spacing: 0.18em;
 }
 
 .docs-stack__eyebrow {
@@ -367,6 +402,91 @@ html.dark {
   transform: translateY(0);
 }
 
+/* BMG-only band: event-scale figures on the brand navy, with red numerals. */
+.docs-highlights {
+  background: var(--docs-navy);
+  border-top: 4px solid var(--docs-accent);
+  color: var(--docs-cream);
+  padding: clamp(56px, 7vw, 104px) 0 clamp(72px, 9vw, 128px);
+}
+
+.docs-highlights__head {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.docs-highlights__eyebrow {
+  font: 700 11px/1 var(--rp-font-family-base);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--docs-accent-soft);
+}
+
+.docs-highlights__title {
+  margin: 18px 0 0;
+  font: 700 clamp(26px, 3.4vw, 40px)/1.08 var(--rp-font-family-heading);
+  letter-spacing: -0.025em;
+}
+
+.docs-highlights__note {
+  margin: 14px 0 0;
+  max-width: 60ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.docs-highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-highlights__link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease;
+}
+
+.docs-highlights__link:hover {
+  transform: translateY(-3px);
+}
+
+.docs-highlights__value {
+  grid-column: 1;
+  font: 800 clamp(40px, 5vw, 64px)/1 var(--rp-font-family-heading);
+  letter-spacing: -0.04em;
+  color: var(--docs-accent-soft);
+}
+
+.docs-highlights__arrow {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--docs-accent-soft);
+}
+
+.docs-highlights__label {
+  grid-column: 1 / -1;
+  font: 700 14px/1.2 var(--rp-font-family-heading);
+}
+
+.docs-highlights__detail {
+  grid-column: 1 / -1;
+  max-width: 34ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+
 /* Header: the logo stays a symbol; the label names the docs site. */
 .docs-nav-title {
   margin-left: 10px;
@@ -406,14 +526,16 @@ html.dark {
   .docs-hero__link,
   .docs-index__link,
   .docs-stack__link,
-  .docs-stack__source {
+  .docs-stack__source,
+  .docs-highlights__link {
     transition: none;
   }
 
   .docs-hero__cta:hover,
   .docs-hero__link:hover,
   .docs-index__link:hover,
-  .docs-stack__link:hover {
+  .docs-stack__link:hover,
+  .docs-highlights__link:hover {
     transform: none;
   }
 }

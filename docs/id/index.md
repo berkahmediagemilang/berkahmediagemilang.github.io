@@ -60,6 +60,23 @@ specs:
   action:
     text: Tinjau konfigurasi
     link: /docs/configuration
+highlights:
+  eyebrow: Dalam angka
+  title: Yang dibawa BMG ke sebuah acara.
+  note: Angka dari katalog layanan dan acara di src/data/, ditampilkan dalam tiga bahasa di situs.
+  items:
+    - value: "06"
+      label: Layanan
+      detail: Dari konsep hingga promosi — dipakai sebagai satu paket atau dipilih satu per satu.
+      link: /pages/services
+    - value: "15"
+      label: Acara
+      detail: Arsip berdasarkan tanggal, lengkap dengan kategori, lokasi, dan proyek terkait.
+      link: /pages/event
+    - value: "03"
+      label: Bahasa
+      detail: Bahasa Indonesia, Inggris, dan Mandarin di setiap halaman.
+      link: /docs/multilanguage
 ---
 
 # Dokumentasi BMG

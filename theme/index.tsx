@@ -9,12 +9,11 @@ import {
 } from '@rspress/core/theme-original'
 
 /**
- * BMG docs keep Rspress's stock navigation and routing. This override only
- * reshapes the home page into a masthead, a numbered index and a spec sheet,
- * then adds a docs label and an accessible name for the social icon.
- *
- * All visible copy comes from the locale's docs/index.md front matter, so the
- * Indonesian and English home pages stay in parity.
+ * BMG docs keep Rspress's stock navigation and routing. This override gives
+ * the home page a BMG identity: a cream/navy/red masthead, a numbered index,
+ * the stack spec sheet with a BMG stamp, and an event-numbers band drawn from
+ * the service and event catalogues. The shape differs deliberately from the
+ * other Rspress site it was inspired by; all copy comes from front matter.
  */
 
 type HeroCopy = {
@@ -38,6 +37,13 @@ type Specs = {
   action?: { text: string; link: string }
 }
 
+type Highlights = {
+  eyebrow?: string
+  title?: string
+  note?: string
+  items?: { value: string; label: string; detail: string; link: string }[]
+}
+
 export function HomeHero() {
   const { frontmatter } = useFrontmatter()
   const hero = (frontmatter?.hero ?? {}) as HeroCopy
@@ -47,6 +53,7 @@ export function HomeHero() {
     <section className="docs-hero">
       <div className="docs-hero__inner">
         <div className="docs-hero__meta">
+          <span className="docs-hero__mark" aria-hidden="true" />
           <span className="docs-hero__rule" aria-hidden="true" />
           <span>{hero.eyebrow ?? 'BMG Docs'}</span>
         </div>
@@ -108,6 +115,7 @@ function HomeStack() {
   return (
     <section className="docs-stack">
       <div className="docs-stack__head">
+        <span className="docs-stack__stamp" aria-hidden="true">BMG</span>
         <span className="docs-stack__eyebrow">{specs.eyebrow}</span>
         <h2 className="docs-stack__title">{specs.title}</h2>
         <p className="docs-stack__note">{specs.note}</p>
@@ -153,6 +161,38 @@ function HomeStack() {
   )
 }
 
+/** BMG-only band: verifiable figures from the service and event catalogues. */
+function HomeHighlights() {
+  const { frontmatter } = useFrontmatter()
+  const highlights = (frontmatter?.highlights ?? {}) as Highlights
+  const items = highlights.items ?? []
+  if (!items.length) return null
+
+  return (
+    <section className="docs-highlights">
+      <div className="docs-highlights__inner">
+        <div className="docs-highlights__head">
+          <span className="docs-highlights__eyebrow">{highlights.eyebrow}</span>
+          <h2 className="docs-highlights__title">{highlights.title}</h2>
+          <p className="docs-highlights__note">{highlights.note}</p>
+        </div>
+        <ol className="docs-highlights__grid">
+          {items.map(item => (
+            <li className="docs-highlights__item" key={item.label}>
+              <Link href={item.link} className="docs-highlights__link">
+                <span className="docs-highlights__value">{item.value}</span>
+                <span className="docs-highlights__label">{item.label}</span>
+                <span className="docs-highlights__detail">{item.detail}</span>
+                <span className="docs-highlights__arrow" aria-hidden="true">↗</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
 export function Layout(props: ComponentProps<typeof BasicLayout>) {
   const { site } = useSite()
   const lang = useLang()
@@ -171,7 +211,7 @@ export function Layout(props: ComponentProps<typeof BasicLayout>) {
 }
 
 export function HomeLayout(props: ComponentProps<typeof BasicHomeLayout>) {
-  return <BasicHomeLayout {...props} afterFeatures={<HomeStack />} />
+  return <BasicHomeLayout {...props} afterFeatures={<><HomeStack /><HomeHighlights /></>} />
 }
 
 export function SocialLinks({ socialLinks: linksProp }: { socialLinks?: ISocialLink[] }) {
