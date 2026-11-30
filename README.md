@@ -25,7 +25,9 @@ npm run docs:build   # build docs
 npm run docs:preview # preview docs
 ```
 
-`tunnel` wraps the dev server in ngrok. The Vite config already allows `*.ngrok-free.app`, `*.ngrok.app`, `*.ngrok.dev`, and `*.ngrok.io` hosts; add your own reserved domain to `allowedHosts` in `vite.config.js` if needed.
+`dev:classic`, `build:classic`, and `build:all` target the pre-redesign archive under `classic/`. That folder is intentionally not committed (gitignored), and the deploy workflow builds the archive only when `classic/` is present, so these scripts are optional for local work.
+
+`tunnel` wraps the dev server in ngrok. The Vite config already allows `*.ngrok-free.app`, `*.ngrok-free.dev`, `*.ngrok.app`, `*.ngrok.dev`, and `*.ngrok.io` hosts; add your own reserved domain to `allowedHosts` in `vite.config.js` if needed.
 
 ## Project layout
 
