@@ -1,18 +1,6 @@
 [
-  {
-    "text": "Beranda",
-    "link": "/"
-  },
-  {
-    "text": "Pengantar",
-    "link": "/introduction"
-  },
-  {
-    "text": "Memulai",
-    "link": "/getting-started"
-  },
-  {
-    "text": "Struktur",
-    "link": "/project-structure"
-  }
+  { "text": "Untuk Semua", "link": "/for-everyone/", "activeMatch": "^/for-everyone/" },
+  { "text": "Dokumentasi", "link": "/docs/", "activeMatch": "^/docs/" },
+  { "text": "Halaman", "link": "/pages/", "activeMatch": "^/pages/" },
+  { "text": "Riwayat", "link": "/changelog/", "activeMatch": "^/changelog/" }
 ]

@@ -1,0 +1,14 @@
+[
+  { "type": "section-header", "label": "Untuk Semua" },
+  { "type": "file", "name": "index", "label": "Mulai dari sini" },
+  { "type": "file", "name": "about-bmg", "label": "Tentang BMG" },
+  { "type": "file", "name": "services", "label": "Layanan kami" },
+  { "type": "divider" },
+  { "type": "section-header", "label": "Bekerja bersama" },
+  { "type": "file", "name": "working-with-us", "label": "Bekerja dengan kami" },
+  { "type": "file", "name": "contact-and-help", "label": "Kontak & bantuan" },
+  { "type": "file", "name": "legal-and-privacy", "label": "Hukum & privasi" },
+  { "type": "divider" },
+  { "type": "custom-link", "link": "/pages/", "label": "Panduan per halaman" },
+  { "type": "custom-link", "link": "/docs/", "label": "Dokumentasi pengembang" }
+]

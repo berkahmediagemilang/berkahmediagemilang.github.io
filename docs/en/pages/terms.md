@@ -1,25 +1,32 @@
-# Terms and conditions page (`/terms`)
+# Terms & conditions (`/terms`)
 
-Source: `src/pages/TermsCondition.jsx`. Structured like the privacy page, with content supplied by locale bundles.
+The terms of use page, structured like the privacy page. It has five sections supplied by locale data and a table of contents.
 
-## Structure
+## What you can find
 
-| Element | Description |
+| Element | Content |
 | --- | --- |
-| Hero | `PageHero` with Home → Terms breadcrumb and localized heading |
-| Document meta | Scope chip and a section count chip |
-| Table of contents | `.doc-toc` sidebar with numbered links (`#terms-1` through `#terms-5`) |
-| Sections | Five `.doc-section` blocks, each with an icon, heading, and body text |
-| Footer actions | Buttons to `/contact` and `/privacy` |
+| Hero | `PageHero` with Home → Terms breadcrumb |
+| Document meta | Scope chip and section count chip |
+| Table of contents | Numbered links `#terms-1` through `#terms-5` |
+| Sections | Five blocks with an icon, heading, and body text |
+| Footer actions | Buttons to Contact and Privacy policy |
 
-## Data and icons
+The five topics are general terms, content use, third-party links, limitation of liability, and changes to the terms. The page states that site content belongs to BMG and may not be reused without written permission.
 
-Section content comes from `t.sections` in the `terms` locale bundles. A positional `sectionIcons` array maps index 0–4 to ScrollText, FileText, Link2, ShieldAlert, and RefreshCw. Titles in the table of contents have their leading number removed by `shortTitle()`.
+## Where it links
 
-## Styling
+- [Privacy policy](/en/pages/privacy) from the footer actions.
+- [Contact](/en/pages/contact) for questions about the terms.
+- [Help](/en/pages/help) through the support group.
 
-The page reuses the document layout classes from `src/assets/css/docs.css`: `.doc-meta`, `.doc-layout`, `.doc-toc`, and `.doc-section`.
+## Draft or limitation
 
-## Related documentation
+Titles in the table of contents have their leading number removed by `shortTitle()`. The icons are positional, so the locale owns the wording only.
 
-[Privacy policy](/en/pages/privacy) · [Help](/en/pages/help) · [Contact](/en/pages/contact)
+**For maintainers**
+
+- **Route:** `/terms` → `src/pages/TermsCondition.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `terms` bundle; sections come from `t.sections`.
+- **Data:** local positional `sectionIcons` array for indices 0–4.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

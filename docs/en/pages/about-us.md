@@ -1,24 +1,31 @@
-# About us page (`/about-us`)
+# About us (`/about-us`)
 
-Source: `src/pages/AboutUs.jsx`. Uses `PageHero` with an activity photograph and a breadcrumb of Home → About us.
+The company story page. It combines an introduction and figures with the vision, mission, values, and a route to the team. It opens with a `PageHero` that has a background photo and a Home → About us breadcrumb.
 
-## Sections
+## What you can find
 
 | Section | Content |
 | --- | --- |
-| Who we are | Introduction copy and an activity photo in a two-column grid |
-| Statistics | Four figures in a bordered strip, rendered with `AnimatedCounter` and positional Lucide icons |
-| Team | Photo, introduction, and a button linking to `/about-us/our-team` |
-| Vision & mission | A quoted vision block followed by three mission cards |
-| Values | Five value cards in a six-column grid (three at two columns, two at three columns) |
-| CTA | Closing call to action linking to `/services` |
+| Who we are | Two-column introduction and activity photo |
+| Statistics | Four counting figures with positional Lucide icons |
+| Team | Team photo, introduction, and a button to the team page |
+| Vision & mission | Quoted vision followed by three mission cards |
+| Values | Five value cards in a mixed two/three-column grid |
+| CTA | Link to the Services page |
 
-## Copy and icons
+## Where it links
 
-All text comes from `useStrings({ id, en, zh })` with the `about-us` locale bundles. Icon arrays (`statIcons`, `missionIcons`, `valueIcons`) are positional: the locale owns the wording, while the component owns which Lucide icon appears at each index.
+- [Our team](/en/pages/our-team) from the team section.
+- [Services](/en/pages/services) from the closing CTA.
+- [Home](/en/pages/home) through the breadcrumb.
 
-The statistics reuse the same `AnimatedCounter` component as the [Home page](/en/pages/home), so the numbers count up when their section is reached.
+## Draft or limitation
 
-## Navigation
+Statistics and wording are display copy; icon placement is fixed by index in the component, not by the locale data.
 
-The team button is the only route out of this page and points to [Our team](/en/pages/our-team). The closing CTA leads to [Services](/en/pages/services).
+**For maintainers**
+
+- **Route:** `/about-us` → `src/pages/AboutUs.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `about-us` bundle via `useStrings({ id, en, zh })`.
+- **Data:** none from `src/data/`; `AnimatedCounter` renders the figures.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

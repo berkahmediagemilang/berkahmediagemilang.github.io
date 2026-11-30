@@ -1,36 +1,35 @@
-# Home page (`/`)
+# Home (`/`)
 
-Source: `src/pages/Home.jsx`. This is the index route, loaded as its own lazy chunk. It has no `PageHero`; the hero is part of the page itself.
+The landing page. It introduces BMG, shows the services and selected work, and ends with an event archive and a call to action. It is the only page without a shared `PageHero`; the hero belongs to the page itself.
 
-## Sections
+## What you can find
 
 | Section | Content |
 | --- | --- |
-| Hero | Large headline, lead copy, "Explore Events" and "Contact Us" buttons, and three key figures |
-| About | Company introduction, four animated statistics, and an activity photograph |
-| Services | Four service cards from the home locale bundle, each linked to its `/services/:slug` detail route |
-| Work | Horizontal carousel of four featured projects, with previous/next controls |
-| Clients | Two `react-fast-marquee` rows of client wordmarks (JanSport, coway, LUMI, Serasa Bakehouse, tel-popek) |
-| Why BMG | Five reason cards with Lucide icons from the local `iconMap` |
-| Process | Six-step `ProcessStepper` (Discover, Strategize, Create, Produce, Execute, Amplify) |
-| Field stories | Photo carousel with arrow controls |
-| Event archive | Year-grouped timeline built from the shared event catalogue |
-| CTA | Closing call to action linking to `/about-us` |
+| Hero | Headline, lead copy, event and contact buttons, three key figures |
+| About | Introduction, four counting statistics, activity photo |
+| Services | Six service cards linked to their detail pages |
+| Work | Four featured projects in a horizontal scroller |
+| Clients | Two marquee rows of client wordmarks |
+| Why BMG | Five reason cards with Lucide icons |
+| Process | Six-step stepper: Discover → Strategize → Create → Produce → Execute → Amplify |
+| Field stories | Photo scroller |
+| Event archive | Year-grouped timeline from the shared event catalogue |
+| CTA | Link to the About us page |
 
-## Data and localization
+## Where it links
 
-Service titles from `src/data/services.js` are mapped back to their slugs with `serviceSlugByTitle`, so the localized cards on the home page still link to the correct detail pages. Event titles come from `src/data/events.js` via `localized(item.title, language)`. Page copy comes from `useStrings({ id, en, zh })` using `src/i18n/locale/{id,en,zh}/home.js`.
+- [Services](/en/pages/services) and [Service detail](/en/pages/service-detail) from the service cards.
+- [Event](/en/pages/event) from the hero, archive, and field stories.
+- [About us](/en/pages/about-us) from the closing CTA and [Contact](/en/pages/contact) from the hero.
 
-Photographs are Unsplash URLs held in a local `images` object. Statistics are rendered with `AnimatedCounter`.
+## Draft or limitation
 
-## Event archive behaviour
+Client names, project photos, and Unsplash image URLs are content held in the page and locale files. The archive shows up to two events per year, with a count for the rest.
 
-`sortEventsByDateDesc()` orders events newest first, then groups them by year. An `IntersectionObserver` reveals each year group as it enters the viewport, and a scroll listener drives the vertical timeline progress line. Each year shows up to two events plus a "+N others" count.
+**For maintainers**
 
-## Interactions
-
-The work and field carousels use `scrollBy` with smooth behaviour and `snap-x`. Client logos use two marquees: the top row moves left and the smaller bottom row moves right. See [Motion & animation](/en/features/motion).
-
-## Related documentation
-
-[Services](/en/pages/services) · [Event](/en/pages/event) · [About us](/en/pages/about-us)
+- **Route:** `/` → `src/pages/Home.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `home` bundle via `useStrings({ id, en, zh })` from `src/i18n/locale/`.
+- **Data:** `src/data/services.js` for slugs, `src/data/events.js` via `sortEventsByDateDesc()`.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

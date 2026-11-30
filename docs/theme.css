@@ -1,0 +1,419 @@
+/* Rspress theme overrides for BMG.
+   Values mirror the application tokens in src/assets/css/tokens.css and the
+   brand colours used by index.html, so the docs read like the main site. */
+
+:root {
+  --rp-c-brand: #2e6bec;          /* --color-brand-500 */
+  --rp-c-brand-dark: #1f5fe0;     /* --color-accent-600 */
+  --rp-c-brand-darker: #1748ad;
+  --rp-c-brand-light: #7ea6f5;
+  --rp-c-brand-lighter: #bcd2fb;
+
+  --rp-c-bg: #f7f8fa;             /* --color-paper */
+  --rp-c-bg-alt: #ffffff;
+  --rp-c-bg-soft: #eef2f8;
+  --rp-c-bg-mute: #e3e9f2;
+  --rp-c-divider: #d8e0ec;
+  --rp-c-divider-light: #e7ecf4;
+  --rp-c-text-0: #060b17;         /* --color-ink-950 */
+  --rp-c-text-1: #0b1220;         /* --color-ink-900 */
+  --rp-c-text-2: #33415c;
+  --rp-c-text-3: #5c6a82;
+  --rp-c-text-4: #5c6a82;
+  --rp-c-link: var(--rp-c-brand);
+
+  --rp-home-background-bg: #f7f8fa;
+  --rp-home-feature-bg: #ffffff;
+  --rp-home-feature-gap: 15px;
+  --rp-home-hero-secondary-color: #1f5fe0;
+  --rp-home-hero-title-bg: #2e6bec;
+  --rp-home-hero-title-color: #1f5fe0;
+
+  --rp-font-family-base: Inter, sans-serif;
+  --rp-font-family-heading: Sora, Inter, sans-serif;
+  --docs-edge: clamp(24px, 5vw, 80px);
+  --rp-code-block-bg: #0b1220;
+}
+
+html.rp-dark,
+html.dark {
+  --rp-c-brand: #7ea6f5;
+  --rp-c-brand-dark: #bcd2fb;
+  --rp-c-brand-darker: #ffffff;
+  --rp-c-brand-light: #2e6bec;
+  --rp-c-brand-lighter: #1f5fe0;
+
+  --rp-c-bg: #060b17;
+  --rp-c-bg-alt: #0b1220;
+  --rp-c-bg-soft: #111c31;
+  --rp-c-bg-mute: #16233b;
+  --rp-c-divider: #1e2c45;
+  --rp-c-divider-light: #1e2c45;
+  --rp-c-text-0: #f7f8fa;
+  --rp-c-text-1: #e7ecf4;
+  --rp-c-text-2: #b8c4d8;
+  --rp-c-text-3: #94a3bd;
+  --rp-c-text-4: #94a3bd;
+  --rp-c-link: var(--rp-c-brand);
+
+  --rp-home-background-bg: #060b17;
+  --rp-home-feature-bg: #0b1220;
+  --rp-home-hero-secondary-color: #7ea6f5;
+  --rp-home-hero-title-bg: #2e6bec;
+  --rp-home-hero-title-color: #9dbcf8;
+
+  --rp-code-block-bg: #060b17;
+}
+
+/* Editorial home: a masthead on the first screen, then a numbered index. */
+.docs-hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 64px);
+  padding: clamp(56px, 8vw, 112px) 0;
+}
+
+.docs-hero__inner,
+.docs-index,
+.docs-stack {
+  width: min(calc(100% - 2 * var(--docs-edge)), 72rem);
+  margin-inline: auto;
+}
+
+.docs-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 700 11px/1 var(--rp-font-family-base);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rp-c-text-3);
+}
+
+.docs-hero__rule {
+  width: 40px;
+  height: 1px;
+  background: var(--rp-c-brand);
+}
+
+.docs-hero__title {
+  margin: 28px 0 0;
+  font: 800 clamp(44px, 7vw, 88px)/1 var(--rp-font-family-heading);
+  letter-spacing: -0.04em;
+  color: var(--rp-home-hero-title-color);
+}
+
+.docs-hero__lead {
+  max-width: 28ch;
+  margin: 24px 0 0;
+  font: 600 clamp(22px, 3vw, 34px)/1.15 var(--rp-font-family-heading);
+  letter-spacing: -0.02em;
+  color: var(--rp-c-text-0);
+}
+
+.docs-hero__tagline {
+  max-width: 58ch;
+  margin: 18px 0 0;
+  color: var(--rp-c-text-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.docs-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.docs-hero__cta,
+.docs-hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rp-c-text-0);
+  font: 700 14px/1 var(--rp-font-family-base);
+  text-decoration: none;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.docs-hero__cta {
+  color: var(--rp-c-brand);
+  padding-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+}
+
+.docs-hero__cta::after,
+.docs-hero__link::after {
+  content: "→";
+}
+
+.docs-hero__cta:hover,
+.docs-hero__link:hover {
+  color: var(--rp-c-brand);
+  transform: translateY(-2px);
+}
+
+.docs-hero__cta:active,
+.docs-hero__link:active {
+  transform: translateY(0);
+}
+
+.docs-index {
+  padding: clamp(48px, 6vw, 88px) 0 clamp(72px, 9vw, 128px);
+}
+
+.docs-index__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rp-c-divider);
+}
+
+.docs-index__eyebrow {
+  font: 700 11px/1 var(--rp-font-family-base);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rp-c-text-3);
+}
+
+.docs-index__title {
+  margin: 0;
+  font: 700 clamp(24px, 3vw, 36px)/1.1 var(--rp-font-family-heading);
+  letter-spacing: -0.02em;
+}
+
+.docs-index__list {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rp-c-divider);
+}
+
+.docs-index__row {
+  border-top: 1px solid var(--rp-c-divider);
+}
+
+.docs-index__link {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.25fr) 24px;
+  gap: 24px;
+  align-items: baseline;
+  padding: 22px 0;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease;
+}
+
+.docs-index__link:hover {
+  transform: translateX(4px);
+}
+
+.docs-index__num {
+  font: 700 12px/1 var(--rp-font-family-base);
+  letter-spacing: 0.08em;
+  color: var(--rp-c-brand);
+}
+
+.docs-index__name {
+  font: 700 18px/1.3 var(--rp-font-family-heading);
+}
+
+.docs-index__detail {
+  color: var(--rp-c-text-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.docs-index__arrow {
+  justify-self: end;
+  color: var(--rp-c-brand);
+}
+
+@media (max-width: 760px) {
+  .docs-index__link {
+    grid-template-columns: 32px minmax(0, 1fr) 20px;
+    gap: 12px;
+  }
+
+  .docs-index__detail {
+    grid-column: 2 / -1;
+  }
+}
+
+/* Third home section: a two-column spec sheet. */
+.docs-stack {
+  padding: clamp(56px, 7vw, 104px) 0 clamp(80px, 10vw, 140px);
+  border-top: 1px solid var(--rp-c-divider);
+}
+
+.docs-stack__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 48px;
+  align-items: end;
+}
+
+.docs-stack__eyebrow {
+  grid-column: 1 / -1;
+  font: 700 11px/1 var(--rp-font-family-base);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rp-c-text-3);
+}
+
+.docs-stack__title {
+  margin: 0;
+  font: 700 clamp(26px, 3.4vw, 40px)/1.08 var(--rp-font-family-heading);
+  letter-spacing: -0.025em;
+}
+
+.docs-stack__note {
+  margin: 0;
+  color: var(--rp-c-text-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.docs-stack__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: 48px;
+}
+
+.docs-stack__label {
+  margin: 0 0 14px;
+  font: 700 12px/1 var(--rp-font-family-base);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rp-c-brand);
+}
+
+.docs-stack__list {
+  margin: 0;
+}
+
+.docs-stack__row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rp-c-divider);
+}
+
+.docs-stack__term {
+  margin: 0;
+  font: 700 11px/1.3 var(--rp-font-family-base);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rp-c-text-3);
+}
+
+.docs-stack__value {
+  margin: 0;
+  font: 600 17px/1.3 var(--rp-font-family-heading);
+  letter-spacing: -0.01em;
+}
+
+.docs-stack__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.docs-stack__source:hover {
+  color: var(--rp-c-brand);
+}
+
+.docs-stack__external {
+  color: var(--rp-c-brand);
+  font-size: 12px;
+}
+
+.docs-stack__foot {
+  margin-top: 32px;
+}
+
+.docs-stack__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rp-c-text-0);
+  font: 700 14px/1 var(--rp-font-family-base);
+  text-decoration: none;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.docs-stack__link::after {
+  content: "→";
+  color: var(--rp-c-brand);
+}
+
+.docs-stack__link:hover {
+  color: var(--rp-c-brand);
+  transform: translateY(-2px);
+}
+
+.docs-stack__link:active {
+  transform: translateY(0);
+}
+
+/* Header: the logo stays a symbol; the label names the docs site. */
+.docs-nav-title {
+  margin-left: 10px;
+  color: var(--rp-c-text-0);
+  font: 700 14px/1 var(--rp-font-family-base);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mermaid {
+  background: var(--rp-c-bg-soft);
+  border: 1px solid var(--rp-c-divider-light);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+@media (max-width: 760px) {
+  .docs-stack__head,
+  .docs-stack__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-stack__grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .docs-nav-title {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-hero__cta,
+  .docs-hero__link,
+  .docs-index__link,
+  .docs-stack__link,
+  .docs-stack__source {
+    transition: none;
+  }
+
+  .docs-hero__cta:hover,
+  .docs-hero__link:hover,
+  .docs-index__link:hover,
+  .docs-stack__link:hover {
+    transform: none;
+  }
+}

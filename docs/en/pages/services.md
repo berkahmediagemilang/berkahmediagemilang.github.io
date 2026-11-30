@@ -1,10 +1,8 @@
-# Services page (`/services`)
+# Services (`/services`)
 
-Source: `src/pages/Services.jsx`. Lists the shared service catalogue and describes the working approach.
+The service catalogue. It lists the six shared services and explains the working approach as an alternating timeline. The page opens with a `PageHero` using a Home → Services breadcrumb.
 
-## Service catalogue
-
-Cards are generated from `services` in `src/data/services.js`. Each card links to `/services/${service.slug}` and shows an image, category chip, number, localized title, short description, and a "Learn more" cue.
+## What you can find
 
 | # | Slug | Category |
 | --- | --- | --- |
@@ -15,16 +13,21 @@ Cards are generated from `services` in `src/data/services.js`. Each card links t
 | 05 | `brand-activation` | Activation |
 | 06 | `talent-entertainment-management` | Talent |
 
-All catalogue fields are `{ id, en, zh }` objects resolved with `localized(field, language)` from `src/data/localized.js`.
+Each card shows an image, category chip, number, localized title and description, and a "Learn more" cue. The approach section presents six numbered steps and reveals them with `useInView`, skipping the reveal for reduced-motion visitors.
 
-## Approach section
+## Where it links
 
-A dark section presents six numbered steps as an alternating timeline. The timeline uses `useInView(timelineRef, { once: true, amount: 0.2 })` from `motion/react`; a `useReducedMotion()` check reveals the timeline immediately when the visitor prefers reduced motion. Icons are assigned by index from a local `stepIcons` array.
+- [Service detail](/en/pages/service-detail) from every card.
+- [Contact](/en/pages/contact) from the closing CTA.
+- [Home](/en/pages/home) through the breadcrumb.
 
-## Remaining sections
+## Draft or limitation
 
-The page opens with `PageHero` (Home → Services breadcrumb) and ends with a CTA to `/contact`. Section copy comes from the `services` locale bundles.
+The timeline icons are assigned by index in the component; the locale owns only the wording. Catalogue fields are `{ id, en, zh }` objects resolved at render time.
 
-## Related documentation
+**For maintainers**
 
-[Service detail](/en/pages/service-detail) · [Home page](/en/pages/home) · [Motion & animation](/en/features/motion)
+- **Route:** `/services` → `src/pages/Services.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `services` bundle via `useStrings({ id, en, zh })`.
+- **Data:** `services` array from `src/data/services.js`, resolved with `localized(field, language)`.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

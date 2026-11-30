@@ -1,29 +1,27 @@
-# Our team page (`/about-us/our-team`)
+# Our team (`/about-us/our-team`)
 
-Source: `src/pages/OurTeam.jsx`. A child route of About us, with a breadcrumb of Home → About us → Our team.
+A child page of About us. It shows the team as a responsive card grid and opens a detail dialog for each person. The breadcrumb is Home → About us → Our team.
 
-## Layout
+## What you can find
 
-`PageHero` is followed by a section head and a responsive grid of team cards (two columns on small screens, three on large, four on extra-large). Each card shows a portrait or initials, name, role chip, short biography, and a "View detail" button.
+- A `PageHero` and section head, followed by a grid of 13 team cards.
+- Each card shows a portrait or initials, name, role chip, short biography, and a detail button.
+- The detail dialog has a larger portrait, role, longer description, focus chips, and a contact link.
+- The dialog uses a portal, `role="dialog"`, Escape to close, backdrop close, scroll lock, and focus return.
 
-There are 13 team entries. Portrait URLs come from a local `teamMeta` array; three entries use initials (GP, MA, SW) instead of a photo. Names, roles, biographies, and detail text come from the `our-team` locale bundles, merged with `teamMeta` by index.
+## Where it links
 
-## Detail dialog
+- [About us](/en/pages/about-us) through the breadcrumb.
+- [Contact](/en/pages/contact) from the dialog's call to action.
+- [Home](/en/pages/home) through the breadcrumb's first step.
 
-Selecting a member opens a modal rendered with `createPortal` into `document.body`:
+## Draft or limitation
 
-- `role="dialog"` with `aria-modal="true"` and a labelled title.
-- The `Escape` key closes it.
-- Body scrolling is locked while open and restored on close.
-- Focus moves to the close button on open and returns to the triggering button on close.
-- Clicking the backdrop closes the dialog; clicking inside stops propagation.
+Portrait URLs and three initials placeholders are held locally in the component. Names, roles, and biographies come from the locale bundles and are merged by index, so adding a person requires updating both sides.
 
-The dialog shows a larger portrait, role, longer description, a list of focus chips, and a button linking to `/contact`.
+**For maintainers**
 
-## Accessibility notes
-
-Buttons declare `aria-haspopup="dialog"`. Portraits use an alt text combining name and role; initials placeholders are marked `aria-hidden="true"`.
-
-## Related documentation
-
-[About us](/en/pages/about-us) · [Contact](/en/pages/contact)
+- **Route:** `/about-us/our-team` → `src/pages/OurTeam.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `our-team` bundle via `useStrings({ id, en, zh })`.
+- **Data:** local `teamMeta` array in `OurTeam.jsx`, merged with `t.team` by index.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

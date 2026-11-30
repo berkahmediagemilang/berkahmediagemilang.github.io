@@ -1,28 +1,35 @@
 # Beranda (`/`)
 
-Halaman beranda dirender oleh `src/pages/Home.jsx` dan dimuat sebagai chunk tersendiri melalui `lazy()` pada router. Beranda tidak memakai `PageHero`; bagian hero dibangun langsung di dalam komponen.
+Halaman pembuka. Menampilkan BMG, layanan, dan karya pilihan, lalu ditutup dengan arsip acara dan ajakan bertindak. Ini satu-satunya halaman tanpa `PageHero` bersama; hero menjadi bagian dari halaman itu sendiri.
 
-## Bagian halaman
+## Yang bisa ditemukan
 
 | Bagian | Isi |
 | --- | --- |
-| Hero | Judul besar dengan aksen warna, tombol ke `/event` dan `/contact`, serta tiga angka ringkas dari `t.stats` |
-| Tentang | Narasi singkat dan empat statistik yang dianimasikan dengan `AnimatedCounter` |
-| Layanan | Kartu layanan yang memetakan judul lokal ke slug di `/services/:slug`, plus tautan ke `/services` |
-| Karya | Karousel kartu proyek dengan tombol geser kiri/kanan dan tautan ke `/event` |
-| Klien | Dua baris logo yang bergerak memakai `react-fast-marquee`, arahnya berlawanan |
-| Mengapa BMG | Lima kartu alasan dengan ikon dari `lucide-react` |
-| Proses | Enam langkah yang ditampilkan `ProcessStepper`: Discover, Strategize, Create, Produce, Execute, Amplify |
-| Cerita lapangan | Karousel tiga foto dengan tombol navigasi |
-| Arsip acara | Linimasa per tahun dari katalog `events.js`, dengan garis progress mengikuti scroll |
-| CTA | Ajakan berkata akhir dengan tombol ke `/about-us` |
+| Hero | Judul, naskah pembuka, tombol acara dan kontak, tiga angka kunci |
+| Tentang | Pengenalan, empat statistik berhitung, foto kegiatan |
+| Layanan | Enam kartu layanan yang menuju halaman detail masing-masing |
+| Karya | Empat proyek unggulan dalam penggulir horizontal |
+| Klien | Dua baris marquee logo wordmark klien |
+| Kenapa BMG | Lima kartu alasan dengan ikon Lucide |
+| Proses | Stepper enam langkah: Discover → Strategize → Create → Produce → Execute → Amplify |
+| Cerita lapangan | Penggulir foto |
+| Arsip acara | Linimasa per tahun dari katalog acara bersama |
+| CTA | Tautan ke halaman Tentang kami |
 
-## Sumber data
+## Tautan ke mana
 
-Seluruh teks antarmuka berasal dari bundle `id`/`en`/`zh/home.js` melalui `useStrings`. Judul dan deskripsi layanan tidak duplikat: `serviceSlugByTitle` memetakan setiap variasi judul dari bundle ke `slug` di `src/data/services.js`, sehingga kartu tetap mengarah ke halaman detail yang benar dalam bahasa apa pun.
+- [Layanan](/pages/services) dan [Detail layanan](/pages/service-detail) dari kartu layanan.
+- [Acara](/pages/event) dari hero, arsip, dan cerita lapangan.
+- [Tentang kami](/pages/about-us) dari CTA penutup dan [Kontak](/pages/contact) dari hero.
 
-Acara terbaru diambil dari `sortEventsByDateDesc(events)` lalu dikelompokkan menurut `date.year`. Judul acara dipilih dengan `localized(item.title, language)`. `IntersectionObserver` menambah jumlah grup yang terlihat saat pengguna menggulir, sementara handler `scroll` memperbarui tinggi garis waktu.
+## Draf atau batasan
 
-## Catatan
+Nama klien, foto proyek, dan URL gambar Unsplash adalah konten yang disimpan di file halaman dan lokal. Arsip menampilkan maksimal dua acara per tahun, dengan jumlah untuk sisanya.
 
-Gambar hero dan foto lainnya menggunakan URL Unsplash. Dua baris klien memakai daftar `clients` dan `clientsSmall` yang didefinisikan di dalam komponen, bukan dari berkas data terpisah.
+**Untuk maintainer**
+
+- **Route:** `/` → `src/pages/Home.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `home` via `useStrings({ id, en, zh })` dari `src/i18n/locale/`.
+- **Data:** `src/data/services.js` untuk slug, `src/data/events.js` lewat `sortEventsByDateDesc()`.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

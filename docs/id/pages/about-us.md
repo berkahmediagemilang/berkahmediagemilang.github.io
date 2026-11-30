@@ -1,28 +1,31 @@
-# Tentang Kami (`/about-us`)
+# Tentang kami (`/about-us`)
 
-Halaman ini dirender oleh `src/pages/AboutUs.jsx`. Seperti halaman dalam lainnya, halaman ini diawali `PageHero` dengan foto sampul dan breadcrumb Beranda › Tentang Kami.
+Halaman kisah perusahaan. Menggabungkan pengenalan dan angka dengan visi, misi, nilai, serta jalur ke halaman tim. Halaman dibuka dengan `PageHero` berfoto latar dan breadcrumb Beranda → Tentang kami.
 
-## Struktur konten
+## Yang bisa ditemukan
 
-1. **Siapa kami** — narasi pembuka bersebelahan dengan foto kegiatan.
-2. **Statistik** — empat angka dalam satu kartu, masing-masing memakai `AnimatedCounter`.
-3. **Tim** — ringkasan singkat dengan tombol `Lihat tim kami` yang mengarah ke `/about-us/our-team`.
-4. **Visi dan misi** — kutipan visi berbentuk `figure`, diikuti tiga kartu misi.
-5. **Nilai** — lima kartu nilai; tiga kartu pertama menempati dua kolom pada layar sedang, sisanya tiga kolom.
-6. **CTA** — ajakan mempelajari layanan dengan tombol ke `/services`.
+| Bagian | Isi |
+| --- | --- |
+| Siapa kami | Pengenalan dua kolom dan foto kegiatan |
+| Statistik | Empat angka berhitung dengan ikon Lucide sesuai posisi |
+| Tim | Foto tim, pengenalan, dan tombol ke halaman tim |
+| Visi & misi | Visi dalam kutipan diikuti tiga kartu misi |
+| Nilai | Lima kartu nilai dalam grid campuran dua/tiga kolom |
+| CTA | Tautan ke halaman Layanan |
 
-Ikon untuk statistik, misi, dan nilai dipetakan berdasarkan posisi (`statIcons`, `missionIcons`, `valueIcons`), sedangkan teksnya seluruhnya berasal dari bundle `about-us`.
+## Tautan ke mana
 
-## Lokalisasi
+- [Tim kami](/pages/our-team) dari bagian tim.
+- [Layanan](/pages/services) dari CTA penutup.
+- [Beranda](/pages/home) lewat breadcrumb.
 
-Komponen memanggil `useStrings({ id, en, zh })` dengan bundle `src/i18n/locale/{id,en,zh}/about-us.js`. Judul yang memiliki bagian aksen dipecah memakai `title.replace(titleAccent, '')` agar bagian tersebut dapat diberi warna `text-accent-600` atau `text-accent-400` tanpa kehilangan terjemahan.
+## Draf atau batasan
 
-## Catatan teknis
+Statistik dan kalimat adalah naskah tampilan; posisi ikon ditentukan berdasarkan indeks di komponen, bukan dari data lokal.
 
-Halaman ini tidak memiliki state lokal. Foto sampul, foto kegiatan, dan foto tim memakai URL Unsplash yang ditulis sebagai konstanta di dalam komponen. Angka statistik tetap terbaca sebelum animasi selesai karena `AnimatedCounter` menampilkan nilai akhir bila pengguna memilih pengurangan gerak.
+**Untuk maintainer**
 
-## Terkait
-
-- [Tim Kami](/pages/our-team) — profil anggota dan detail modal
-- [Layanan](/pages/services) — enam layanan yang ditawarkan
-- [Kontak](/pages/contact) — formulir dan informasi alamat
+- **Route:** `/about-us` → `src/pages/AboutUs.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `about-us` via `useStrings({ id, en, zh })`.
+- **Data:** tidak ada dari `src/data/`; `AnimatedCounter` yang merender angka.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

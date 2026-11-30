@@ -36,6 +36,7 @@
     "autoprefixer": "^10.6.2",
     "oxlint": "^1.81.0",
     "postcss": "^8.5.32",
+    "rspress-plugin-mermaid": "^2.0.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.3.0"
   }

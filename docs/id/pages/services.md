@@ -1,26 +1,33 @@
 # Layanan (`/services`)
 
-Halaman ini dirender oleh `src/pages/Services.jsx` dan memakai `PageHero` dengan foto sampul serta breadcrumb Beranda › Layanan.
+Katalog layanan. Menampilkan enam layanan bersama dan menjelaskan cara kerja sebagai linimasa bergantian. Halaman dibuka dengan `PageHero` breadcrumb Beranda → Layanan.
 
-## Katalog layanan
+## Yang bisa ditemukan
 
-Data berasal dari `src/data/services.js`. Setiap entri memiliki `slug`, `number`, `image`, serta field terlokalisasi `category`, `title`, `text`, `overview`, dan `deliverables`. Halaman menampilkan kartu dalam grid dua kolom pada layar sedang dan tiga kolom pada layar besar; setiap kartu mengarah ke `/services/:slug`.
+| # | Slug | Kategori |
+| --- | --- | --- |
+| 01 | `event-planning` | Planning |
+| 02 | `event-production-logistics` | Production |
+| 03 | `media-buying` | Media |
+| 04 | `digital-social-media-amplification` | Digital |
+| 05 | `brand-activation` | Activation |
+| 06 | `talent-entertainment-management` | Talent |
 
-| Slug | Layanan |
-| --- | --- |
-| `event-planning` | Event Planning |
-| `event-production-logistics` | Event Production & Logistics |
-| `media-buying` | Media Buying |
-| `digital-social-media-amplification` | Digital & Social Media Amplification |
-| `brand-activation` | Brand Activation |
-| `talent-entertainment-management` | Talent & Entertainment Management |
+Tiap kartu menampilkan gambar, chip kategori, nomor, judul dan deskripsi terlokalisasi, serta petunjuk "Selengkapnya". Bagian pendekatan menampilkan enam langkah bernomor yang muncul dengan `useInView`, dan melewati efek itu bagi pengunjung dengan reduced-motion.
 
-Judul kartu dan kategori dipilih dengan `localized(field, language)`, sedangkan label tombol berasal dari bundle `services`. Karena katalog dipakai ulang oleh footer dan halaman beranda, perubahan slug atau judul akan terlihat di beberapa tempat sekaligus.
+## Tautan ke mana
 
-## Pendekatan kerja
+- [Detail layanan](/pages/service-detail) dari setiap kartu.
+- [Kontak](/pages/contact) dari CTA penutup.
+- [Beranda](/pages/home) lewat breadcrumb.
 
-Bagian gelap berisi linimasa enam langkah dengan ikon `Search`, `Target`, `Lightbulb`, `Settings`, `Play`, dan `TrendingUp`. Kelas `timeline--reveal` ditambah `is-visible` ketika `useInView` bernilai benar, atau langsung ditampilkan bila `useReducedMotion()` aktif.
+## Draf atau batasan
 
-## CTA
+Ikon linimasa ditentukan berdasarkan indeks di komponen; lokal hanya memiliki kalimatnya. Field katalog berupa objek `{ id, en, zh }` yang diselesaikan saat render.
 
-Penutup halaman mengarah ke [Kontak](/pages/contact). Untuk penjelasan satu layanan, lihat [Detail layanan](/pages/service-detail).
+**Untuk maintainer**
+
+- **Route:** `/services` → `src/pages/Services.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `services` via `useStrings({ id, en, zh })`.
+- **Data:** array `services` dari `src/data/services.js`, diselesaikan dengan `localized(field, language)`.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

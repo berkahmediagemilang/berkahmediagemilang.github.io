@@ -1,27 +1,32 @@
-# Privacy policy page (`/privacy`)
+# Privacy policy (`/privacy`)
 
-Source: `src/pages/PrivacyPolicy.jsx`. Renders the privacy policy from structured locale data rather than hard-coded text.
+The full privacy policy, rendered from structured locale data. It has nine numbered sections, a table of contents, and links to contact and a script-free version.
 
-## Structure
+## What you can find
 
-| Element | Description |
+| Element | Content |
 | --- | --- |
-| Hero | `PageHero` with Home → Privacy breadcrumb and localized heading |
-| Document meta | Effective date chip and a section count chip |
-| Table of contents | A `.doc-toc` sidebar with numbered anchor links (`#privacy-1`, `#privacy-2`, ...) |
-| Sections | `.doc-section` blocks with an icon, heading, paragraphs, and optional checklist |
-| Footer actions | Links to `/contact`, `mailto:hello@bmg.co.id`, and a static HTML version |
+| Hero | `PageHero` with Home → Privacy breadcrumb |
+| Document meta | Effective-date chip and section count chip |
+| Table of contents | Numbered anchor links (`#privacy-1` … `#privacy-9`) |
+| Sections | Icon, heading, paragraphs, optional checklist |
+| Footer actions | Contact, email, and a static HTML version |
 
-## Data and icons
+Topics include data collection, use of data, browser storage, third-party services, retention, rights under the Indonesian Personal Data Protection Law, changes, and contact. The policy shows an effective date of 12 November 2026.
 
-The nine policy sections live in the `privacy` locale bundles as objects with `id`, `title`, `paragraphs`, and optional `list`. A local `sectionIcons` map assigns a Lucide icon to each section id: ScrollText, Database, Users, Cookie, Share2, Lock, KeyRound, RefreshCw, and Mail. `shortTitle()` strips the leading number from a title for use in the table of contents.
+## Where it links
 
-The static version link points to `${import.meta.env.BASE_URL}privacy-policy.html`, so it resolves correctly on GitHub Pages.
+- [Terms & conditions](/en/pages/terms) as the companion legal page.
+- [Contact](/en/pages/contact) and `mailto:hello@bmg.co.id` from the footer.
+- `privacy-policy.html` for the static, script-free version.
 
-## Styling
+## Draft or limitation
 
-Document classes (`.doc-meta`, `.doc-layout`, `.doc-toc`, `.doc-section`, `.doc-list`) are defined in `src/assets/css/docs.css`.
+Text and effective date are content, not code. The static version path is built from `import.meta.env.BASE_URL` so it resolves on GitHub Pages.
 
-## Related documentation
+**For maintainers**
 
-[Terms and conditions](/en/pages/terms) · [Help](/en/pages/help) · [Contact](/en/pages/contact)
+- **Route:** `/privacy` → `src/pages/PrivacyPolicy.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `privacy` bundle; nine objects with `id`, `title`, `paragraphs`, optional `list`.
+- **Data:** local `sectionIcons` map; `shortTitle()` strips the number for the TOC.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

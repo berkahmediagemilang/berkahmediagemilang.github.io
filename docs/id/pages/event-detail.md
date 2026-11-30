@@ -1,25 +1,31 @@
-# Detail Acara (`/event/:slug`)
+# Detail acara (`/event/:slug`)
 
-Halaman ini dirender oleh `src/pages/EventDetail.jsx`. `useParams()` memberikan `slug`, lalu `getEventBySlug()` mencarinya di `src/data/events.js`. Slug yang tidak ditemukan menampilkan komponen `NotFound`.
+Satu data acara dari katalog bersama, lengkap dengan kartu fakta, daftar lingkup, bagian tamu dan mitra, serta tiga acara terkait. Slug yang tidak dikenal merender halaman Not Found.
 
-## Isi halaman
+## Yang bisa ditemukan
 
-| Bagian | Keterangan |
+| Bagian | Isi |
 | --- | --- |
-| PageHero | Foto acara, breadcrumb Beranda › Acara › judul, kategori sebagai eyebrow |
-| Ringkasan | Foto utama dan kartu berisi tanggal, lokasi, dan kategori |
-| Ruang lingkup | Daftar `scope` berbahasa dengan ikon centang, plus tautan kembali ke `/event` |
-| Bintang tamu | Kartu foto dan peran dari `guestStars` |
-| Pendukung | Kartu mitra dari `support` pada latar gelap |
-| Acara terkait | Tiga acara dari `getRelatedEvents(slug, 3)` |
-| CTA | Tombol ke `/contact` |
+| Hero | `PageHero` dengan gambar acara, eyebrow kategori, dan deskripsi terlokalisasi |
+| Ringkasan | Foto, kartu fakta (tanggal, tempat, kategori), teks panjang, daftar lingkup |
+| Tamu undangan | Tiga kartu tamu dengan foto, nama, dan peran |
+| Didukung oleh | Empat kartu mitra di latar gelap |
+| Acara terkait | Tiga acara lain yang dipilih secara deterministik dari katalog |
+| CTA | Tautan ke Kontak |
 
-`formatEventDate(date, language)` menghasilkan label tanggal sesuai bahasa: nama bulan Indonesia/Inggris atau pola `YYYY年M月D日` untuk Mandarin. Field lain memakai `localized()`.
+## Tautan ke mana
 
-## Acara terkait
+- [Acara](/pages/event) lewat breadcrumb dan kartu terkait.
+- [Kontak](/pages/contact) dari CTA penutup.
+- [Beranda](/pages/home) lewat langkah pertama breadcrumb.
 
-`getRelatedEvents()` mengurutkan seluruh acara dari yang terbaru, lalu memilih jendela tiga entri yang bergeser satu posisi dari indeks acara saat ini. Acara yang sedang dibuka selalu dikecualikan, sehingga setiap halaman detail mendapat kombinasi yang berbeda secara deterministik.
+## Draf atau batasan
 
-:::warning
-Data `guestStars` dan `support` pada katalog masih berupa contoh. Perbarui field tersebut sebelum memakai halaman ini sebagai materi publik resmi.
-:::
+Entri `guestStars` dan `support` pada data acara adalah placeholder. Nama, peran, dan fotonya tidak boleh dianggap fakta terverifikasi sebelum diganti dengan data nyata.
+
+**Untuk maintainer**
+
+- **Route:** `/event/:slug` → `src/pages/EventDetail.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `event-detail` untuk label; teks data berasal dari field lokal.
+- **Data:** `getEventBySlug()`, `getRelatedEvents()`, `formatEventDate()` dari `src/data/events.js`.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

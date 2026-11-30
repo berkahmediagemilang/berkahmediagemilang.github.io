@@ -1,0 +1,14 @@
+[
+  { "type": "section-header", "label": "For Everyone" },
+  { "type": "file", "name": "index", "label": "Start here" },
+  { "type": "file", "name": "about-bmg", "label": "About BMG" },
+  { "type": "file", "name": "services", "label": "Our services" },
+  { "type": "divider" },
+  { "type": "section-header", "label": "Working together" },
+  { "type": "file", "name": "working-with-us", "label": "Working with us" },
+  { "type": "file", "name": "contact-and-help", "label": "Contact & help" },
+  { "type": "file", "name": "legal-and-privacy", "label": "Legal & privacy" },
+  { "type": "divider" },
+  { "type": "custom-link", "link": "/en/pages/", "label": "Page-by-page guide" },
+  { "type": "custom-link", "link": "/en/docs/", "label": "Developer documentation" }
+]

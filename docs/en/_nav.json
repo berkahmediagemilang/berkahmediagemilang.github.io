@@ -1,18 +1,6 @@
 [
-  {
-    "text": "Home",
-    "link": "/en/"
-  },
-  {
-    "text": "Introduction",
-    "link": "/en/introduction"
-  },
-  {
-    "text": "Getting Started",
-    "link": "/en/getting-started"
-  },
-  {
-    "text": "Structure",
-    "link": "/en/project-structure"
-  }
+  { "text": "For Everyone", "link": "/for-everyone/", "activeMatch": "^/en/for-everyone/" },
+  { "text": "Docs", "link": "/docs/", "activeMatch": "^/en/docs/" },
+  { "text": "Pages", "link": "/pages/", "activeMatch": "^/en/pages/" },
+  { "text": "Changelog", "link": "/changelog/", "activeMatch": "^/en/changelog/" }
 ]

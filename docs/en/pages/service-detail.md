@@ -1,24 +1,26 @@
-# Service detail page (`/services/:slug`)
+# Service detail (`/services/:slug`)
 
-Source: `src/pages/ServiceDetail.jsx`. Renders one entry from `src/data/services.js`.
+One service record rendered from the shared catalogue. The slug comes from the URL; an unknown slug shows the Not Found page instead of an error screen.
 
-## Lookup and fallback
+## What you can find
 
-`useParams()` supplies `slug`, which is passed to `getServiceBySlug(slug)`. An unknown slug returns `null` from that helper and the page renders `NotFound` instead. There is no separate error page for services.
+- A `PageHero` with the service image, a Home → Services → title breadcrumb, an eyebrow of "Service <number>", and the short description.
+- An overview with a portrait image, category chip, long text, and a checklist of deliverables.
+- An "All services" back link and a closing CTA to Contact.
 
-## Sections
+## Where it links
 
-| Section | Content |
-| --- | --- |
-| Hero | `PageHero` with the service image, breadcrumb Home → Services → title, an eyebrow of "Service <number>", and the localized short description |
-| Overview | Portrait image with a category chip, long overview text, and a checklist of deliverables |
-| Back link | "All services" link to `/services` |
-| CTA | Closing call to action linking to `/contact` |
-
-## Localization
-
-The component calls `localized(field, language)` for `title`, `text`, `category`, `overview`, and `deliverables`. Interface copy (labels, "Service", "Included", "All services", CTA text) comes from the `service-detail` locale bundles through `useStrings`.
+- [Services](/en/pages/services) through the breadcrumb and the back link.
+- [Contact](/en/pages/contact) from the closing CTA.
+- [Home](/en/pages/home) through the breadcrumb's first step.
 
 ## Known slugs
 
-`event-planning`, `event-production-logistics`, `media-buying`, `digital-social-media-amplification`, `brand-activation`, and `talent-entertainment-management`. The same slugs are used by the cards on [Services](/en/pages/services) and on the [Home page](/en/pages/home).
+`event-planning`, `event-production-logistics`, `media-buying`, `digital-social-media-amplification`, `brand-activation`, and `talent-entertainment-management`. These match the cards on Services and Home.
+
+**For maintainers**
+
+- **Route:** `/services/:slug` → `src/pages/ServiceDetail.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `service-detail` bundle for interface labels; record text comes from locale fields.
+- **Data:** `getServiceBySlug(slug)` from `src/data/services.js`; unknown slug renders `NotFound`.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

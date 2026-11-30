@@ -1,25 +1,32 @@
-# Syarat dan Ketentuan (`/terms`)
+# Syarat & ketentuan (`/terms`)
 
-Halaman ini dirender oleh `src/pages/TermsCondition.jsx`. Teks ketentuan berada di bundle `terms` untuk Bahasa Indonesia, Inggris, dan Mandarin.
+Halaman syarat penggunaan, distrukturkan seperti halaman privasi. Memiliki lima bagian yang disuplai data lokal serta daftar isi.
 
-## Struktur dokumen
+## Yang bisa ditemukan
 
-| Elemen | Keterangan |
+| Elemen | Isi |
 | --- | --- |
-| PageHero | Judul halaman, breadcrumb Beranda › Syarat dan Ketentuan |
-| Meta | Label ruang lingkup dan jumlah bagian dari `sectionCount` |
-| Daftar isi | Anchor `#terms-1` sampai `#terms-5`, dengan nomor dua digit |
-| Bagian | Lima `.doc-section`, masing-masing berisi ikon, judul, dan satu paragraf |
-| Tautan akhir | Tombol ke `/contact` dan tautan ke `/privacy` |
+| Hero | `PageHero` dengan breadcrumb Beranda → Syarat |
+| Meta dokumen | Chip ruang lingkup dan chip jumlah bagian |
+| Daftar isi | Tautan bernomor `#terms-1` sampai `#terms-5` |
+| Bagian | Lima blok berisi ikon, judul, dan teks |
+| Aksi footer | Tombol ke Kontak dan Kebijakan privasi |
 
-Ikon memakai pemetaan posisi `sectionIcons = [ScrollText, FileText, Link2, ShieldAlert, RefreshCw]`. Judul bagian yang diawali nomor dipangkas memakai `shortTitle()` sebelum ditampilkan di daftar isi.
+Kelima topik adalah ketentuan umum, penggunaan konten, tautan pihak ketiga, batasan tanggung jawab, dan perubahan syarat. Halaman menyatakan konten situs milik BMG dan tidak boleh dipakai ulang tanpa izin tertulis.
 
-## Catatan
+## Tautan ke mana
 
-Halaman ini memakai gaya yang sama dengan halaman [Kebijakan privasi](/pages/privacy), khususnya `.doc-layout`, `.doc-toc`, dan `.doc-section` dari `src/assets/css/docs.css`. Konten tidak ditulis langsung di komponen, sehingga pembaruan ketentuan cukup dilakukan pada bundle bahasa.
+- [Kebijakan privasi](/pages/privacy) dari aksi footer.
+- [Kontak](/pages/contact) untuk pertanyaan tentang syarat.
+- [Bantuan](/pages/help) lewat kelompok dukungan.
 
-## Lokalisasi
+## Draf atau batasan
 
-Jumlah bagian dan anchor daftar isi dihitung dari array `sections` pada bundle aktif. Bila satu bahasa belum memiliki terjemahan, `useStrings()` jatuh kembali ke bundle Bahasa Indonesia, seperti halaman lainnya.
+Judul di daftar isi kehilangan nomor awal lewat `shortTitle()`. Ikon bersifat posisional, sehingga lokal hanya memiliki kalimatnya.
 
-Untuk pertanyaan terkait ketentuan, halaman mengarahkan pengunjung ke [Kontak](/pages/contact).
+**Untuk maintainer**
+
+- **Route:** `/terms` → `src/pages/TermsCondition.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `terms`; bagian berasal dari `t.sections`.
+- **Data:** array `sectionIcons` lokal berbasis posisi untuk indeks 0–4.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

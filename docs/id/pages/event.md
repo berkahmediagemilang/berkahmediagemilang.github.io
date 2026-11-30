@@ -1,27 +1,31 @@
 # Acara (`/event`)
 
-Halaman ini dirender oleh `src/pages/Event.jsx` dan kini menjadi tujuan utama portofolio BMG. Rute lama `/portfolio` hanya melakukan redirect ke `/event` memakai `<Navigate replace />`.
+Arsip acara utama dan tujuan redirect `/portfolio`. Menggabungkan grid berfilter dan berhalaman dengan linimasa gelap per tahun dari acara masa lalu.
 
-## Filter dan pagination
+## Yang bisa ditemukan
 
-Enam filter tersedia: All Events, Mice & Professional, Public & Community, Corporate, Gathering & Team Building, dan Sport Events. Labelnya diterjemahkan dari bundle `event`, sementara pencocokan filter memakai field `category` dan `gathering` pada data acara:
-
-| Filter | Aturan |
+| Bagian | Isi |
 | --- | --- |
-| Mice & Professional | `mice` atau `hybrid` |
-| Public & Community | `public` atau `tenant` |
-| Gathering & Team Building | `gathering === true` |
-| Sport Events | `sport` |
-| Corporate | `corporate` |
+| Hero | `PageHero` dengan foto dan breadcrumb Beranda → Acara |
+| Filter & grid | Enam tombol kategori di atas enam kartu per halaman |
+| Arsip acara | Linimasa 15 data acara, dikelompokkan per tahun |
+| CTA | Tautan ke Kontak |
 
-Hasil dibagi menjadi enam kartu per halaman. Tombol filter mengubah state `filter` dan mengembalikan halaman ke 1. Perpindahan filter dan halaman dibungkus `AnimatePresence` dengan transisi singkat.
+Filter-nya adalah Semua Acara, Mice & Professional, Public & Community, Corporate, Gathering & Team Building, dan Sport Events. Tombol menampilkan `aria-pressed`, dan mengganti filter mengulang halaman ke halaman 1.
 
-## Arsip
+## Tautan ke mana
 
-Bagian gelap menampilkan linimasa dari `sortEventsByDateDesc(events)`, dikelompokkan per tahun dan dibatasi tiga grup teratas (2026, 2025, 2024 menurut data saat ini). Setiap grup menampilkan maksimal tiga acara dengan penanda `+N` untuk sisanya.
+- [Detail acara](/pages/event-detail) dari setiap kartu.
+- [Kontak](/pages/contact) dari CTA penutup.
+- [Bandingkan](/pages/compare) — arsip classic memetakan rute `portfolio` ke sini.
 
-`IntersectionObserver` mengungkap grup satu per satu saat menggulir; listener `scroll` memperbarui tinggi garis vertikal. Judul acara memakai `localized()`, sedangkan tanggal diformat dengan `formatEventDate(date, language)`.
+## Draf atau batasan
 
-## Data acara
+Grid memakai `AnimatePresence mode="wait"` yang dikunci oleh filter dan halaman. Arsip menampilkan tiga grup tahun terbaru dan maksimal tiga acara per tahun, dengan jumlah "+N acara lainnya".
 
-Katalog `src/data/events.js` berisi 15 acara. Setiap entri memiliki `slug`, kategori, tanggal, lokasi, gambar, ringkasan, dan ruang lingkup. Entri `guestStars` serta `support` pada data bersifat placeholder dan perlu diganti dengan nama, peran, dan foto asli. Buka [detail acara](/pages/event-detail) untuk rincian satu acara.
+**Untuk maintainer**
+
+- **Route:** `/event` → `src/pages/Event.jsx`; `/portfolio` dialihkan ke sini dengan `<Navigate to="/event" replace />`.
+- **Copy:** bundle `event` via `useStrings({ id, en, zh })`.
+- **Data:** `events`, `categoryLabels`, `formatEventDate()`, `sortEventsByDateDesc()` dari `src/data/events.js`.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

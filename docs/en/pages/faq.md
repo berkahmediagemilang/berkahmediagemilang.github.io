@@ -1,26 +1,28 @@
-# FAQ page (`/faq`)
+# FAQ (`/faq`)
 
-Source: `src/pages/FAQ.jsx`. Presents a searchable list of questions as native accordions.
+A searchable list of four questions presented as native accordions. The page is part of the support group reached from the Help centre and the footer.
 
-## Structure
+## What you can find
 
-A `PageHero` (no background image) is followed by a tools row and the question list. The tools row contains a search input with a `Search` icon and a live count such as "Showing {shown} of {total}".
+- A `PageHero` without a background image, followed by a tools row.
+- A search input with a live count such as "Showing {shown} of {total}".
+- Questions numbered with a two-digit prefix, each in a native `<details>` element.
+- An empty state with a contact button when no keyword matches.
 
-## Behaviour
+The four questions cover how to contact BMG, events outside Bandung, planning time (typically 2 to 8 weeks), and vendor coordination.
 
-- Questions come from `t.items` in the `faq` locale bundles.
-- The search term is trimmed and lowercased, then matched against each question and answer.
-- Results are numbered with a two-digit prefix (`01`, `02`, ...).
-- Each item is a native `<details>` element. The first item is open by default only when the search field is empty.
-- A `Plus` icon rotates through CSS as the accordion opens.
-- When nothing matches, an empty state appears with a button to `/contact`.
+## Where it links
 
-A persistent "Still have questions?" button below the list also leads to `/contact`.
+- [Help](/en/pages/help) through the support group.
+- [Contact](/en/pages/contact) from the empty state and the persistent "Still have questions?" button.
 
-## Styling
+## Draft or limitation
 
-Search, count, list, item, summary, answer, and empty-state classes (`.faq-tools`, `.faq-item`, `.faq-summary`, `.faq-answer`, `.faq-empty`) come from `src/assets/css/faq.css`.
+Search trims and lowercases the term before matching question and answer text. The first item is open by default only when the search field is empty.
 
-## Related documentation
+**For maintainers**
 
-[Help](/en/pages/help) · [Contact](/en/pages/contact)
+- **Route:** `/faq` → `src/pages/FAQ.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `faq` bundle; questions and answers come from `t.items`.
+- **Data:** none; results are filtered client-side from locale text.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

@@ -1,31 +1,32 @@
 # Kontak (`/contact`)
 
-Halaman ini dirender oleh `src/pages/Contact.jsx` dengan `PageHero` dan breadcrumb Beranda › Kontak.
+Halaman kontak menggabungkan formulir dengan detail kantor dan tautan peta. Ini titik konversi utama situs dan tujuan beberapa ajakan bertindak.
 
-## Formulir
+## Yang bisa ditemukan
 
-| Kolom | Keterangan |
+| Field | Kontrol |
 | --- | --- |
-| Nama | Wajib, `autocomplete="name"` |
-| Email | Wajib, tipe `email` |
-| Telepon | Wajib, memakai `PhoneInput` dengan `defaultCountry="ID"`, `international`, dan bendera dari `react-phone-number-input/flags` |
-| Jenis pertanyaan | Pilihan Event Planning (default), Event Production, Brand Activation, Media & Digital, serta opsi Lainnya yang terlokalisasi |
-| Pesan | Wajib, berupa `textarea` |
+| Nama | Input teks, wajib |
+| Email | Input email, wajib |
+| Telepon | `react-phone-number-input`, negara awal ID, format internasional |
+| Pertanyaan | Select dengan empat jenis awal plus "Lainnya" terlokalisasi |
+| Pesan | Textarea, wajib |
 
-## Pengiriman
+Sidebar mencantumkan alamat kantor Bandung, `hello@bmg.co.id`, `+62 812-3456-7890`, dan jam kerja (Senin–Jumat, 09.00–18.00 WIB). Ubin peta menuju Google Maps.
 
-Tidak ada backend. Saat formulir dikirim, `handleSubmit` mengumpulkan nilai lewat `FormData`, lalu menyusun URL:
+## Tautan ke mana
 
-```text
-mailto:hello@bmg.co.id?subject=<subject>&body=<body>
-```
+- [Bantuan](/pages/help) dan [Tanya jawab](/pages/faq) untuk dukungan sebelum menulis.
+- [Kebijakan privasi](/pages/privacy) untuk penanganan data yang dikirim.
+- Tautan Google Maps untuk alamat kantor.
 
-Subjek diawali `Inquiry:`, sementara isi memuat nama, email, telepon, dan pesan. `window.location.href` membuka aplikasi email pengguna, lalu state `sent` ditetapkan `true` sehingga pesan sukses muncul di sebelah tombol kirim.
+## Draf atau batasan
 
-:::warning
-Karena pengiriman bergantung pada klien email, pesan hanya terkirim jika pengguna menyelesaikan proses di aplikasi emailnya. Pastikan alamat dan nomor yang tercantum di halaman sesuai dengan data resmi BMG.
-:::
+Tidak ada backend atau endpoint API. Pengiriman membuka klien email pengunjung dengan subjek dan isi yang di-encode, lalu halaman menampilkan pesan "terkirim". Membuka aplikasi email bukan bukti pesan sampai.
 
-## Informasi kontak
+**Untuk maintainer**
 
-Sidebar menampilkan alamat, email `hello@bmg.co.id`, telepon `+62 812-3456-7890`, dan jam operasional. Teks alamat dan jam berasal dari bundle `contact`, sehingga ikut berubah saat bahasa diganti. Di bawahnya ada gambar peta yang mengarah ke `https://maps.google.com/?q=Jl.+Tamblong+No.46,+Bandung` dalam tab baru.
+- **Route:** `/contact` → `src/pages/Contact.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `contact` via `useStrings({ id, en, zh })`.
+- **Data:** tidak ada; `handleSubmit` memakai `FormData` dan `window.location.href = mailto:...`.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

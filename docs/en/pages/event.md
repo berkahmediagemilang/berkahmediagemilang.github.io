@@ -1,37 +1,31 @@
-# Event page (`/event`)
+# Event (`/event`)
 
-Source: `src/pages/Event.jsx`. This is the destination of the `/portfolio` redirect and the main Event archive view.
+The main event archive and the destination of the `/portfolio` redirect. It combines a filterable, paginated grid with a dark year-by-year timeline of past events.
 
-## Page structure
+## What you can find
 
-1. **Hero** — `PageHero` with a photograph and Home → Event breadcrumb.
-2. **Filters and grid** — category buttons above a paginated card grid.
-3. **Event archive** — a dark timeline of past events grouped by year.
-4. **CTA** — closing call to action linking to `/contact`.
-
-## Filters
-
-The filter list is defined in the component:
-
-| Filter | Matching rule |
+| Section | Content |
 | --- | --- |
-| All Events | Every entry |
-| Mice & Professional | Category `mice` or `hybrid` |
-| Public & Community | Category `public` or `tenant` |
-| Corporate | Category `corporate` |
-| Gathering & Team Building | Entries with `gathering: true` |
-| Sport Events | Category `sport` |
+| Hero | `PageHero` with a photo and Home → Event breadcrumb |
+| Filters and grid | Six category buttons above six cards per page |
+| Event archive | Timeline of the 15-event catalogue, grouped by year |
+| CTA | Link to Contact |
 
-Buttons expose `aria-pressed`. Changing the filter resets pagination to page 1.
+The filters are All Events, Mice & Professional, Public & Community, Corporate, Gathering & Team Building, and Sport Events. Buttons expose `aria-pressed`, and changing a filter resets pagination to page 1.
 
-## Grid and pagination
+## Where it links
 
-Results are shown six per page. The grid is wrapped in `AnimatePresence mode="wait"` keyed by filter and page, so the previous set fades out before the next set fades in; cards use staggered entrance delays. Each card links to `/event/${slug}`, shows a localized category chip, place, and a date formatted by `formatEventDate(date, language)`.
+- [Event detail](/en/pages/event-detail) from each card.
+- [Contact](/en/pages/contact) from the closing CTA.
+- [Compare](/en/pages/compare) — the classic archive maps its `portfolio` route here.
 
-## Event archive
+## Draft or limitation
 
-`sortEventsByDateDesc()` orders the 15 entries newest first. They are grouped by year and rendered on a vertical timeline with an `IntersectionObserver` for reveal and a scroll listener for the progress line. The section shows the three most recent year groups and up to three events per year, with a "+N other events" count where more exist.
+The grid uses `AnimatePresence mode="wait"` keyed by filter and page. The archive shows the three most recent year groups and up to three events per year, with a "+N other events" count.
 
-## Related documentation
+**For maintainers**
 
-[Event detail](/en/pages/event-detail) · [Compare](/en/pages/compare) · [Motion & animation](/en/features/motion)
+- **Route:** `/event` → `src/pages/Event.jsx`; `/portfolio` redirects here with `<Navigate to="/event" replace />`.
+- **Copy:** `event` bundle via `useStrings({ id, en, zh })`.
+- **Data:** `events`, `categoryLabels`, `formatEventDate()`, `sortEventsByDateDesc()` from `src/data/events.js`.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

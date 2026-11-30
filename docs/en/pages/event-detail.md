@@ -1,30 +1,31 @@
-# Event detail page (`/event/:slug`)
+# Event detail (`/event/:slug`)
 
-Source: `src/pages/EventDetail.jsx`. Renders one entry from `src/data/events.js`.
+One event record from the shared catalogue, with a fact card, scope checklist, guest and partner sections, and three related events. An unknown slug renders the Not Found page.
 
-## Lookup and fallback
-
-`useParams()` supplies `slug`, resolved with `getEventBySlug(slug)`. An unknown slug renders `NotFound`. The page also calls `getRelatedEvents(event.slug, 3)` for the related section.
-
-## Sections
+## What you can find
 
 | Section | Content |
 | --- | --- |
-| Hero | `PageHero` using the event image; breadcrumb Home → Event → title; category eyebrow and localized description |
-| Overview | Event photo, a fact card (date, place, category), long overview text, and a checklist of scope items |
-| Guest stars | Three guest cards with photo, name, and localized role |
+| Hero | `PageHero` with the event image, category eyebrow, and localized description |
+| Overview | Photo, fact card (date, place, category), long text, scope checklist |
+| Guest stars | Three guest cards with photo, name, and role |
 | Support by | Four partner cards on a dark background |
 | Related events | Three other events chosen deterministically from the catalogue |
-| CTA | Closing call to action linking to `/contact` |
+| CTA | Link to Contact |
 
-## Localization
+## Where it links
 
-Titles, text, overview, scope, and category labels are `{ id, en, zh }` fields resolved with `localized()`. Dates use `formatEventDate(date, language)`, which formats ranges such as "19-24 August 2026" for Indonesian and English and a year/month/day form for Mandarin. Interface copy comes from the `event-detail` locale bundles.
+- [Event](/en/pages/event) through the breadcrumb and related cards.
+- [Contact](/en/pages/contact) from the closing CTA.
+- [Home](/en/pages/home) through the breadcrumb's first step.
 
-:::warning
-The `guestStars` and `support` entries in `src/data/events.js` are placeholders. Replace their names, roles, and photos with verified data before treating them as factual.
-:::
+## Draft or limitation
 
-## Related documentation
+The `guestStars` and `support` entries in the event data are placeholders. Their names, roles, and photos should not be treated as verified facts until replaced with real data.
 
-[Event](/en/pages/event) · [Home page](/en/pages/home)
+**For maintainers**
+
+- **Route:** `/event/:slug` → `src/pages/EventDetail.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `event-detail` bundle for labels; record text comes from locale fields.
+- **Data:** `getEventBySlug()`, `getRelatedEvents()`, `formatEventDate()` from `src/data/events.js`.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

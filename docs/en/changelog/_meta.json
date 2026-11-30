@@ -1,0 +1,7 @@
+[
+  { "type": "section-header", "label": "Changelog" },
+  { "type": "file", "name": "index", "label": "Recent work" },
+  { "type": "divider" },
+  { "type": "custom-link", "link": "/en/", "label": "Docs home" },
+  { "type": "custom-link", "link": "/en/docs/", "label": "Developer docs" }
+]

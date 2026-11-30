@@ -1,29 +1,26 @@
-# Detail Layanan (`/services/:slug`)
+# Detail layanan (`/services/:slug`)
 
-Halaman ini dirender oleh `src/pages/ServiceDetail.jsx`. Parameter `slug` dibaca dengan `useParams()` dan diteruskan ke `getServiceBySlug()` dari `src/data/services.js`.
+Satu data layanan yang dirender dari katalog bersama. Slug berasal dari URL; slug yang tidak dikenal menampilkan halaman Not Found, bukan layar error.
 
-## perilaku slug
+## Yang bisa ditemukan
 
-| Kondisi | Hasil |
-| --- | --- |
-| Slug cocok dengan katalog | Halaman detail layanan dirender |
-| Slug tidak ditemukan | Komponen `NotFound` dirender |
+- `PageHero` dengan gambar layanan, breadcrumb Beranda → Layanan → judul, eyebrow "Layanan <nomor>", dan deskripsi singkat.
+- Bagian ringkasan dengan foto potret, chip kategori, teks panjang, dan daftar hasil kerja.
+- Tautan kembali "Semua layanan" serta CTA penutup ke Kontak.
 
-Daftar enam slug yang valid ada di halaman [Layanan](/pages/services).
+## Tautan ke mana
 
-## Isi halaman
+- [Layanan](/pages/services) lewat breadcrumb dan tautan kembali.
+- [Kontak](/pages/contact) dari CTA penutup.
+- [Beranda](/pages/home) lewat langkah pertama breadcrumb.
 
-1. **PageHero** — memakai gambar layanan sebagai sampul, breadcrumb Beranda › Layanan › judul, serta ringkasan dari katalog.
-2. **Ringkasan dan deliverable** — foto portrait di sebelah kiri; di sebelah kanan, judul, `overview`, dan daftar `deliverables` dengan ikon centang.
-3. **CTA** — ajakan menghubungi BMG dengan tombol ke `/contact`.
+## Slug yang dikenal
 
-Semua field katalog berbentuk objek `{ id, en, zh }` dan dipilih lewat `localized(field, language)`. Teks tetap seperti "Lihat semua layanan" berasal dari bundle `service-detail` memakai `useStrings`. Tautan kembali ke `/services` tersedia di bawah daftar deliverable.
+`event-planning`, `event-production-logistics`, `media-buying`, `digital-social-media-amplification`, `brand-activation`, dan `talent-entertainment-management`. Semua cocok dengan kartu di halaman Layanan dan Beranda.
 
-## Catatan
+**Untuk maintainer**
 
-Halaman ini tidak menyimpan state lokal. Bila bahasa diganti saat halaman terbuka, `useLanguage()` memicu render ulang dan seluruh field katalog otomatis mengikuti bahasa baru. Gambar sampul dan judul kartu kategori diambil dari entri layanan yang sama dengan halaman daftar, sehingga kedua halaman tidak memiliki konten ganda.
-
-## Terkait
-
-- [Layanan](/pages/services) — daftar lengkap enam layanan
-- [Kontak](/pages/contact) — formulir permintaan penawaran
+- **Route:** `/services/:slug` → `src/pages/ServiceDetail.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `service-detail` untuk label antarmuka; teks data berasal dari field lokal.
+- **Data:** `getServiceBySlug(slug)` dari `src/data/services.js`; slug tak dikenal merender `NotFound`.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

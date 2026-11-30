@@ -1,19 +1,15 @@
-# Compare page (`/bandingkan`)
+# Compare (`/bandingkan`)
 
-Source: `src/pages/Compare.jsx`. Linked from the site footer. This page places the archived classic build next to the current site for visual review.
+A review page linked from the site footer. It places the archived classic build beside the current site in two iframes, with selectors for page and device.
 
-## Controls
+## What you can find
 
-Two control groups sit above the frames:
+| Control | Options |
+| --- | --- |
+| Page | Home, About us, Services, Event, Contact — exposed with `aria-pressed` |
+| Device | Desktop or Mobile; mobile constrains frames to 390px |
 
-- **Page selector** — Home, About us, Services, Event, Contact. Buttons expose `aria-pressed`.
-- **Device selector** — Desktop or Mobile. Mobile constrains each frame to a maximum width of 390px.
-
-## Frame targets
-
-Each selection drives two iframes:
-
-| Selection | Classic (before) | Current (after) |
+| Selection | Classic frame | Current frame |
 | --- | --- | --- |
 | Home | `/classic/#/` | `/` |
 | About us | `/classic/#/about-us` | `/about-us` |
@@ -21,16 +17,21 @@ Each selection drives two iframes:
 | Event | `/classic/#/portfolio` | `/event` |
 | Contact | `/classic/#/contact` | `/contact` |
 
-The archived build keeps its original route names, so the current `/event` route maps to the classic `portfolio` page. Each caption also has an "Open full" link that opens the same target in a new tab with `rel="noreferrer"`.
+Each caption has an "Open full" link that opens the same target in a new tab with `rel="noreferrer"`.
 
-## Availability
+## Where it links
 
-`classic/` is gitignored, so the classic frames only render when that archive is built and deployed alongside the site. The deployment workflow builds it automatically when the folder exists; otherwise those frames show the Pages 404 response. See [Deployment](/en/deployment).
+- [Event](/en/pages/event) — the current route that replaces the classic `portfolio` page.
+- [Deployment](/en/docs/deployment) — why the classic build may be absent.
+- [Project structure](/en/docs/project-structure) — where the archive lives locally.
 
-## Localization
+## Draft or limitation
 
-All headings, labels, and page names come from the `compare` locale bundles via `useStrings`. No catalogue data is used here.
+`classic/` is gitignored and normally absent from CI, so the classic frames show the Pages 404 response in production. The archived build keeps its original route names.
 
-## Related documentation
+**For maintainers**
 
-[Event](/en/pages/event) · [Project structure](/en/project-structure)
+- **Route:** `/bandingkan` → `src/pages/Compare.jsx`, lazy-loaded via `src/app/router.jsx`.
+- **Copy:** `compare` bundle via `useStrings({ id, en, zh })`; no catalogue data.
+- **Data:** none; frame targets are local constants in the component.
+- **SEO:** global title and OG tags in `index.html`; no per-route metadata is injected.

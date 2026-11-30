@@ -1,45 +1,93 @@
 ---
 pageType: home
+
 hero:
   name: BMG Docs
-  text: Dokumentasi Proyek Berkah Media Gemilang
-  tagline: Website company profile event planner dan creative agency asal Bandung, dalam tiga bahasa.
+  eyebrow: Dokumentasi Proyek
+  text: "Empat bagian, masing-masing ditulis untuk pembaca yang berbeda: publik, pengembang, maintainer halaman, dan orang yang memantau perubahan."
+  tagline: Website Berkah Media Gemilang, dijelaskan tanpa menebak-nebak.
   actions:
     - theme: brand
-      text: Mulai dari sini
-      link: /getting-started
+      text: Baca Dokumentasi
+      link: /docs/quick-start
     - theme: alt
-      text: Pengenalan proyek
-      link: /introduction
+      text: Untuk Semua
+      link: /for-everyone/
+
 features:
-  - title: Tiga bahasa, satu codebase
-    details: Bahasa Indonesia, Inggris, dan Mandarin memakai bundle teks per halaman. Preferensi disimpan di localStorage.
-  - title: Rute lazy dan arsip acara
-    details: Setiap halaman dikirim sebagai chunk tersendiri, dengan katalog 15 acara dan enam layanan bersama.
-  - title: React 19, Vite 8, Tailwind 4
-    details: React Router 7 untuk navigasi, Tailwind CSS 4 lewat plugin Vite, serta Rspress untuk dokumentasi.
+  - title: Untuk Semua
+    details: Perusahaan, layanan, cara kami bekerja, catatan hukum, dan kontak. Tanpa kode, tanpa nama file.
+    link: /for-everyone/
+  - title: Dokumentasi
+    details: Persiapan, arsitektur, konfigurasi, gaya visual, deployment, dan pemecahan masalah untuk yang mengerjakan kode.
+    link: /docs/
+  - title: Halaman
+    details: Satu catatan per rute website, lengkap dengan naskah, data, dan detail SEO untuk maintainer.
+    link: /pages/
+index:
+  eyebrow: Pilih jalur Anda
+  title: Empat bagian. Satu tugas yang jelas.
+specs:
+  eyebrow: Di balik layar
+  title: Tumpukan teknologi di balik situs ini.
+  note: Fakta diverifikasi dari package.json, vite.config.js, rspress.config.ts, dan workflow deploy.
+  groups:
+    - label: Aplikasi
+      items:
+        - term: UI
+          value: React 19 + React Router 7
+          url: https://react.dev/
+        - term: Build
+          value: Vite 8 + Rolldown
+          url: https://vite.dev/
+        - term: Gaya visual
+          value: Tailwind CSS 4
+          url: https://tailwindcss.com/
+        - term: Bahasa
+          value: id / en / zh
+    - label: Dokumentasi
+      items:
+        - term: Alat
+          value: Rspress 2.1.5
+          url: https://rspress.dev/
+        - term: Lokal
+          value: id + en
+        - term: Diagram
+          value: Mermaid
+          url: https://mermaid.js.org/
+        - term: Hasil build
+          value: doc_build/
+  action:
+    text: Tinjau konfigurasi
+    link: /docs/configuration
 ---
 
 # Dokumentasi BMG
 
-Dokumentasi ini menjelaskan kondisi website **Berkah Media Gemilang (BMG)** saat ini: cara menjalankan proyek, struktur kode, arsitektur aplikasi, konfigurasi, setiap halaman, fitur, dan proses deploy ke GitHub Pages.
+Berkah Media Gemilang (BMG) adalah agen perencana acara dan mitra kreatif yang berbasis di Bandung, Indonesia. Situs ini adalah profil perusahaan dalam tiga bahasa, dipublikasikan di [berkahmediagemilang.github.io](https://berkahmediagemilang.github.io/).
 
-Repositori：`berkahmediagemilang/berkahmediagemilang.github.io`. Situs produksinya tersedia di `https://berkahmediagemilang.github.io/`.
+Dokumentasi lama mencampurkan informasi publik dan catatan pengembang di halaman yang sama. Versi ini memisahkannya: pilih bagian yang sesuai dengan alasan Anda membuka halaman ini.
 
-## Mulai dari mana
+## Sekilas
 
-| Topik | Isi |
+| Bagian | Untuk siapa | Isinya |
+| --- | --- | --- |
+| [Untuk Semua](/for-everyone/) | Klien, pengunjung, pembaca umum | Fakta tentang BMG dan cara menghubunginya dalam bahasa sehari-hari |
+| [Dokumentasi](/docs/) | Pengembang dan maintainer | Persiapan, struktur kode, sistem, dan deployment |
+| [Halaman](/pages/) | Siapa pun yang mengubah halaman website | Satu catatan per rute, plus detail untuk maintainer |
+| [Riwayat](/changelog/) | Maintainer | Pekerjaan terbaru, paling baru lebih dulu |
+
+## Saya ingin…
+
+| Tujuan | Buka |
 | --- | --- |
-| [Pengenalan](/introduction) | Gambaran proyek, teknologi, dan alur kerja umum |
-| [Memulai](/getting-started) | Prasyarat, instalasi, dan daftar script npm |
-| [Struktur proyek](/project-structure) | Peta folder `src/`, `docs/`, dan arsip `classic/` |
-| [Arsitektur](/architecture) | Router lazy, layout, i18n, dan animasi |
-| [Konfigurasi](/configuration) | Script, dependensi, Vite, `index.html`, dan Rspress |
-| [Styling](/styling) | Token desain, lapisan CSS, dan komponen bersama |
-| [Deployment](/deployment) | Workflow GitHub Actions dan build dokumentasi |
-
-Halaman dan fitur aplikasi dijelaskan satu per satu di bawah [Halaman](/pages/home) dan [Fitur](/features/multilanguage).
+| Tahu apa yang dilakukan BMG | [Tentang BMG](/for-everyone/about-bmg) |
+| Melihat enam layanan kami | [Layanan](/for-everyone/services) |
+| Memulai proyek bersama BMG | [Bekerja dengan kami](/for-everyone/working-with-us) |
+| Menjalankan aplikasi secara lokal | [Mulai cepat](/docs/quick-start) |
+| Memahami satu layar tertentu | [Halaman](/pages/) |
+| Melihat perubahan terbaru | [Riwayat](/changelog/) |
 
 :::info
-Dokumentasi dibangun dengan Rspress. Versi bahasa Indonesia berada di `docs/id/` dan dilayani tanpa prefiks; versi Inggris berada di `docs/en/` dan dilayani di `/en/`.
+Dokumentasi ini sendiri dibangun dengan Rspress dan ditulis dalam dua bahasa: Bahasa Indonesia di `/` dan Inggris di `/en/`. Dokumentasi tidak dipublikasikan ke GitHub Pages; yang di-deploy hanya build aplikasi di `dist/`.
 :::

@@ -1,0 +1,7 @@
+[
+  { "type": "section-header", "label": "Riwayat" },
+  { "type": "file", "name": "index", "label": "Pekerjaan terbaru" },
+  { "type": "divider" },
+  { "type": "custom-link", "link": "/", "label": "Beranda docs" },
+  { "type": "custom-link", "link": "/docs/", "label": "Dokumentasi pengembang" }
+]

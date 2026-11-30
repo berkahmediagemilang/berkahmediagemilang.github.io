@@ -1,27 +1,30 @@
-# Pusat Bantuan (`/help`)
+# Bantuan (`/help`)
 
-Halaman ini dirender oleh `src/pages/Help.jsx`. Halaman memakai `PageHero` tanpa gambar, dengan breadcrumb Beranda › Bantuan.
+Pusat dukungan kecil. `PageHero`-nya tidak memuat gambar dan mengarahkan pengunjung ke tiga tujuan, tanpa formulir sendiri.
 
-## Tautan bantuan
+## Yang bisa ditemukan
 
-Bagian utama menampilkan petunjuk singkat dan tiga kartu:
-
-| Kartu | Tujuan | Ikon |
+| Tile | Tujuan | Ikon |
 | --- | --- | --- |
-| Hubungi kami | `/contact` | `Headset` |
-| Kebijakan privasi | `/privacy` | `ShieldCheck` |
-| Pertanyaan umum | `/faq` | `MessageCircleQuestion` |
+| Kontak | `/contact` | Headset |
+| Privasi | `/privacy` | ShieldCheck |
+| Tanya jawab | `/faq` | MessageCircleQuestion |
 
-Daftar kartu didefinisikan lokal sebagai pasangan `key` dan `to`. Ikon juga dipetakan lokal menurut `key`, sedangkan judul, deskripsi, dan teks tautan seluruhnya berasal dari bundle `help`. Pola ini menjaga teks tetap dapat diterjemahkan tanpa percabangan hard-coded di komponen.
+Satu baris petunjuk berikon `LifeBuoy` berada di atas tile. Tiap tile menampilkan judul, deskripsi singkat, dan petunjuk ajakan. Semuanya kecuali ikon dibaca dari bundle lokal.
 
-Gaya kartu memakai kelas `.help-tiles` dan `.help-tile` dari `src/assets/css/help.css`, yang diimpor lewat `src/index.css`.
+## Tautan ke mana
 
-## Catatan teknis
+- [Kontak](/pages/contact) untuk bertanya langsung ke tim.
+- [Tanya jawab](/pages/faq) untuk jawaban umum.
+- [Kebijakan privasi](/pages/privacy) untuk pertanyaan data.
 
-Halaman ini dimuat sebagai chunk tersendiri melalui `lazy()` pada router. `PageHero` dipanggil tanpa prop `image`, sehingga tidak ada foto sampul dan bagian atas halaman hanya memuat eyebrow, judul, dan narasi singkat.
+## Draf atau batasan
 
-## Terkait
+Halaman bersifat statis: tanpa formulir, filter, atau permintaan jaringan. Semua tile adalah tautan router, sehingga navigasi tetap berada di dalam aplikasi single-page.
 
-- [Pertanyaan umum](/pages/faq) — pencarian dan daftar tanya jawab
-- [Kebijakan privasi](/pages/privacy) — sembilan bagian kebijakan
-- [Kontak](/pages/contact) — formulir dan detail kontak
+**Untuk maintainer**
+
+- **Route:** `/help` → `src/pages/Help.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `help` via `useStrings({ id, en, zh })`; ikon dikunci menurut nama tile.
+- **Data:** tidak ada; tujuan tile adalah konstanta lokal di komponen.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

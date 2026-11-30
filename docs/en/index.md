@@ -3,49 +3,91 @@ pageType: home
 
 hero:
   name: "BMG Docs"
-  text: "Documentation for the Berkah Media Gemilang project"
-  tagline: A trilingual company profile built with React 19, Vite 8, and Tailwind CSS 4
+  eyebrow: Project documentation
+  text: "Four sections, each written for a different reader: the public, developers, page maintainers, and the people tracking changes."
+  tagline: The Berkah Media Gemilang website, explained without the guesswork.
   actions:
     - theme: brand
-      text: Get Started
-      link: /en/introduction
+      text: Read the Docs
+      link: /en/docs/quick-start
     - theme: alt
-      text: Project Structure
-      link: /en/project-structure
+      text: For Everyone
+      link: /en/for-everyone/
 
 features:
-  - title: Three languages
-    details: Indonesian, English, and Mandarin copy ship with each page; the chosen language is kept in localStorage.
-  - title: Lazy routes and an Event archive
-    details: Every route loads as its own chunk, and the Event archive is grouped into a year-by-year timeline.
-  - title: Modern frontend stack
-    details: React 19, React Router 7, Vite 8 with Rolldown code splitting, and Tailwind CSS 4 with design tokens.
+  - title: For Everyone
+    details: Company, services, how we work, legal notes, and contact. No code, no file names.
+    link: /en/for-everyone/
+  - title: Docs
+    details: Setup, architecture, configuration, styling, deployment, and troubleshooting for people working on the code.
+    link: /en/docs/
+  - title: Pages
+    details: One short note per website route, with copy, data, and SEO details for maintainers.
+    link: /en/pages/
+index:
+  eyebrow: Choose your path
+  title: Four sections. One clear job each.
+specs:
+  eyebrow: Under the hood
+  title: The stack behind the site.
+  note: Facts verified from package.json, vite.config.js, rspress.config.ts, and the deploy workflow.
+  groups:
+    - label: Application
+      items:
+        - term: UI
+          value: React 19 + React Router 7
+          url: https://react.dev/
+        - term: Build
+          value: Vite 8 + Rolldown
+          url: https://vite.dev/
+        - term: Styling
+          value: Tailwind CSS 4
+          url: https://tailwindcss.com/
+        - term: Locales
+          value: id / en / zh
+    - label: Documentation
+      items:
+        - term: Tool
+          value: Rspress 2.1.5
+          url: https://rspress.dev/
+        - term: Locales
+          value: id + en
+        - term: Diagrams
+          value: Mermaid
+          url: https://mermaid.js.org/
+        - term: Output
+          value: doc_build/
+  action:
+    text: Review configuration
+    link: /en/docs/configuration
 ---
 
-# Welcome
+# BMG documentation
 
-This documentation covers the **Berkah Media Gemilang (BMG)** website end to end: how to run it, how the source is organised, how pages and shared systems work, and how the site is deployed.
+Berkah Media Gemilang (BMG) is an event planner and creative partner based in Bandung, Indonesia. This site is its trilingual company profile, published at [berkahmediagemilang.github.io](https://berkahmediagemilang.github.io/).
 
-BMG is an event planner and creative partner based in Bandung, Indonesia. The site is a company profile available in Indonesian, English, and Mandarin. It is published at [berkahmediagemilang.github.io](https://berkahmediagemilang.github.io/) from the `berkahmediagemilang/berkahmediagemilang.github.io` repository.
+Older documentation mixed public information and developer notes on the same pages. This version separates them: pick the section that matches why you are here.
 
-## Where to start
+## At a glance
 
-| Topic | Page |
+| Section | For whom | What it gives you |
+| --- | --- | --- |
+| [For Everyone](/en/for-everyone/) | Clients, visitors, curious readers | Plain-language facts about BMG and how to get in touch |
+| [Docs](/en/docs/) | Developers and maintainers | Setup, code structure, systems, and deployment |
+| [Pages](/en/pages/) | Anyone changing a website page | One note per route, plus maintainer details |
+| [Changelog](/en/changelog/) | Maintainers | Recent work, newest first |
+
+## I want to…
+
+| Goal | Go to |
 | --- | --- |
-| What the project is and what these docs cover | [Introduction](/en/introduction) |
-| Install dependencies and run the site locally | [Getting started](/en/getting-started) |
-| Explore the folders | [Project structure](/en/project-structure) |
-| Understand routing, layout, and data flow | [Architecture](/en/architecture) |
-| Review build settings and dependencies | [Configuration](/en/configuration) |
-| Learn how styling is organised | [Styling](/en/styling) |
-| Publish the site with GitHub Pages | [Deployment](/en/deployment) |
-
-## Reference
-
-- [Pages](/en/pages/home) — one page per application route.
-- [Multilanguage](/en/features/multilanguage) — locale bundles and the language switcher.
-- [Motion & animation](/en/features/motion) — entrance effects, counters, marquees, and reduced-motion handling.
+| Know what BMG does | [About BMG](/en/for-everyone/about-bmg) |
+| See the six services | [Services](/en/for-everyone/services) |
+| Start a project with BMG | [Working with us](/en/for-everyone/working-with-us) |
+| Run the app locally | [Quick start](/en/docs/quick-start) |
+| Understand a specific screen | [Pages](/en/pages/) |
+| See what changed recently | [Changelog](/en/changelog/) |
 
 :::info
-The documentation itself is built with Rspress. Its command reference lives in [Getting started](/en/getting-started) and [Deployment](/en/deployment).
+The documentation itself is built with Rspress and written in two languages: Indonesian at `/` and English at `/en/`. It is not published to GitHub Pages; only the application build in `dist/` is deployed.
 :::

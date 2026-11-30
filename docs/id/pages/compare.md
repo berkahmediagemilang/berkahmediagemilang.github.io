@@ -1,27 +1,37 @@
-# Perbandingan (`/bandingkan`)
+# Bandingkan (`/bandingkan`)
 
-Halaman ini dirender oleh `src/pages/Compare.jsx`. Tujuannya membandingkan tampilan situs sebelum dan sesudah redesign secara berdampingan. Tautan ke halaman ini tersedia di footer aplikasi.
+Halaman tinjauan yang ditautkan dari footer situs. Menempatkan build classic yang diarsipkan di samping situs saat ini dalam dua iframe, dengan pemilih halaman dan perangkat.
 
-## Kontrol
+## Yang bisa ditemukan
 
-Dua kelompok tombol tersedia:
-
-- Pilihan halaman: Beranda, Tentang Kami, Layanan, Acara, dan Kontak. State `page` menentukan jalur pada kedua iframe.
-- Pilihan perangkat: Desktop atau Seluler. Mode seluler membatasi lebar bingkai menjadi maksimal 390 piksel.
-
-Setiap tombol memakai `aria-pressed` untuk menunjukkan pilihan aktif.
-
-## Jalur iframe
-
-| Sisi | Jalur |
+| Kontrol | Pilihan |
 | --- | --- |
-| Sebelum (klasik) | `/classic/#/<route>` |
-| Sesudah (saat ini) | `/` atau `/<route>` |
+| Halaman | Beranda, Tentang kami, Layanan, Acara, Kontak — dengan `aria-pressed` |
+| Perangkat | Desktop atau Mobile; mobile membatasi bingkai menjadi 390px |
 
-Fungsi `toClassicPath()` menerjemahkan satu perbedaan nama rute: halaman Acara pada situs saat ini memakai `/event`, sedangkan arsip klasik memakai `/portfolio`. Jalur klasik hanya dapat dimuat bila build `classic/` tersedia; folder ini gitignored dan dilewati dalam CI bila tidak ada.
+| Pilihan | Bingkai classic | Bingkai saat ini |
+| --- | --- | --- |
+| Beranda | `/classic/#/` | `/` |
+| Tentang kami | `/classic/#/about-us` | `/about-us` |
+| Layanan | `/classic/#/services` | `/services` |
+| Acara | `/classic/#/portfolio` | `/event` |
+| Kontak | `/classic/#/contact` | `/contact` |
 
-Kedua bingkai memiliki tinggi `78vh` dengan minimum 520 piksel, serta tautan *Buka penuh* pada caption masing-masing. Semua label berasal dari bundle `compare`.
+Setiap keterangan punya tautan "Buka penuh" yang membuka target yang sama di tab baru dengan `rel="noreferrer"`.
 
-## Catatan
+## Tautan ke mana
 
-Halaman ini tidak memakai `PageHero`; hanya satu `section` dengan judul, subjudul, kontrol, dan dua `figure` berisi iframe.
+- [Acara](/pages/event) — rute saat ini yang menggantikan halaman `portfolio` classic.
+- [Deployment](/docs/deployment) — mengapa build classic bisa tidak ada.
+- [Struktur proyek](/docs/project-structure) — letak arsip di lokal.
+
+## Draf atau batasan
+
+`classic/` masuk gitignore dan biasanya tidak ada di CI, sehingga bingkai classic menampilkan respons 404 Pages di produksi. Build arsip mempertahankan nama rute aslinya.
+
+**Untuk maintainer**
+
+- **Route:** `/bandingkan` → `src/pages/Compare.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `compare` via `useStrings({ id, en, zh })`; tanpa data katalog.
+- **Data:** tidak ada; target bingkai adalah konstanta lokal di komponen.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

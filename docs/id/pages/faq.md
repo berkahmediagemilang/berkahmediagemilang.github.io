@@ -1,24 +1,28 @@
-# Pertanyaan Umum (`/faq`)
+# Tanya jawab (`/faq`)
 
-Halaman ini dirender oleh `src/pages/FAQ.jsx` dengan `PageHero` dan breadcrumb Beranda › FAQ.
+Daftar empat pertanyaan yang bisa dicari, ditampilkan sebagai akordion native. Halaman ini bagian dari kelompok dukungan yang dicapai dari pusat bantuan dan footer.
 
-## Pencarian
+## Yang bisa ditemukan
 
-Kolom pencarian menyaring daftar pertanyaan berdasarkan `q` dan `a` dari bundle `faq`. Nilai yang diketik dinormalisasi menjadi huruf kecil dan dipangkas sebelum dibandingkan. Hasil filter diberi nomor urut dua digit (`01`, `02`, dan seterusnya) berdasarkan indeks asli, bukan indeks hasil filter.
+- `PageHero` tanpa gambar latar, diikuti baris alat bantu.
+- Kolom pencarian dengan hitungan langsung, seperti "Menampilkan {shown} dari {total}".
+- Pertanyaan bernomor awal dua digit, masing-masing di elemen `<details>` native.
+- Kondisi kosong dengan tombol kontak saat tidak ada kata kunci yang cocok.
 
-Teks penghitung memakai templat `countLabel` dengan pengganti `{shown}` dan `{total}`, lalu dibacakan pembaca layar melalui `aria-live="polite"`.
+Keempat pertanyaan mencakup cara menghubungi BMG, acara di luar Bandung, waktu perencanaan (biasanya 2 sampai 8 minggu), dan koordinasi vendor.
 
-## Daftar tanya jawab
+## Tautan ke mana
 
-Setiap entri memakai elemen `<details>` native. Hanya entri pertama yang dibuka secara default, dan hanya ketika tidak ada pencarian aktif. Ikon `Plus` di dalam `<summary>` menandai item yang dapat dibuka. Gaya berada di `src/assets/css/faq.css` (`.faq-tools`, `.faq-list`, `.faq-item`, `.faq-summary`, `.faq-answer`).
+- [Bantuan](/pages/help) lewat kelompok dukungan.
+- [Kontak](/pages/contact) dari kondisi kosong dan tombol tetap "Masih punya pertanyaan?".
 
-Bila tidak ada hasil, halaman menampilkan pesan kosong beserta tombol ke `/contact`. Tombol lain ke halaman yang sama tersedia di bawah daftar untuk pertanyaan yang belum terjawab.
+## Draf atau batasan
 
-## Data dan teks
+Pencarian memangkas dan mengubah huruf kata kunci menjadi kecil sebelum mencocokkan teks pertanyaan dan jawaban. Item pertama dibuka secara awal hanya saat kolom pencarian kosong.
 
-Seluruh pertanyaan dan jawaban berasal dari array `items` pada bundle `faq`. Daftar yang sudah difilter dihitung dengan `useMemo()` agar tidak dihitung ulang setiap render tanpa perubahan query. Halaman ini tidak mengirim data ke server; satu-satunya aksi eksternal adalah tautan ke halaman kontak.
+**Untuk maintainer**
 
-## Terkait
-
-- [Pusat bantuan](/pages/help) — pintu ke FAQ, privasi, dan kontak
-- [Kontak](/pages/contact) — formulir pertanyaan
+- **Route:** `/faq` → `src/pages/FAQ.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `faq`; pertanyaan dan jawaban berasal dari `t.items`.
+- **Data:** tidak ada; hasil difilter di sisi klien dari teks lokal.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.

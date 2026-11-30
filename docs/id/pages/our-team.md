@@ -1,29 +1,27 @@
-# Tim Kami (`/about-us/our-team`)
+# Tim kami (`/about-us/our-team`)
 
-Halaman ini dirender oleh `src/pages/OurTeam.jsx`. Breadcrumb-nya adalah Beranda › Tentang Kami › Tim Kami, dan memakai `PageHero` dengan foto tim.
+Halaman turunan dari Tentang kami. Menampilkan tim sebagai grid kartu responsif dan membuka dialog detail untuk setiap orang. Breadcrumb-nya Beranda → Tentang kami → Tim kami.
 
-## Daftar anggota
+## Yang bisa ditemukan
 
-Komponen `teamMeta` berisi 13 entri. Sepuluh entri pertama memakai foto potret dari Unsplash; tiga entri terakhir memakai inisial (GP, MA, SW) sebagai pengganti foto. Nama, peran, bio, dan detail berasal dari bundle `our-team` per bahasa, lalu digabung dengan metadata melalui:
+- `PageHero` dan kepala bagian, diikuti grid 13 kartu anggota tim.
+- Tiap kartu menampilkan potret atau inisial, nama, chip peran, biografi singkat, dan tombol detail.
+- Dialog detail memuat potret lebih besar, peran, deskripsi lebih panjang, chip fokus, dan tautan kontak.
+- Dialog memakai portal, `role="dialog"`, tombol Escape untuk menutup, klik di luar untuk menutup, kunci gulir, dan pengembalian fokus.
 
-```js
-const team = t.team.map((member, i) => ({ ...teamMeta[i], ...member }))
-```
+## Tautan ke mana
 
-Kartu ditampilkan dalam grid responsif dua kolom pada layar kecil, tiga kolom pada layar sedang, dan empat kolom pada layar besar. Setiap kartu memiliki tombol detail.
+- [Tentang kami](/pages/about-us) lewat breadcrumb.
+- [Kontak](/pages/contact) dari ajakan dalam dialog.
+- [Beranda](/pages/home) lewat langkah pertama breadcrumb.
 
-## Modal detail
+## Draf atau batasan
 
-Ketika tombol detail ditekan, komponen menyimpan anggota yang dipilih dan elemen pemicunya. Modal dirender dengan `createPortal(..., document.body)` agar tidak terikat pada tata letak halaman. Modal memuat foto atau inisial, nama, peran, bio lengkap, daftar fokus, dan tombol ke `/contact`.
+URL potret dan tiga placeholder inisial disimpan lokal di komponen. Nama, peran, dan biografi berasal dari bundle lokal lalu digabung berdasarkan indeks, jadi menambah orang berarti memperbarui kedua sisi.
 
-Perilaku aksesibilitas yang diterapkan:
+**Untuk maintainer**
 
-- `role="dialog"` dan `aria-modal="true"` dengan `aria-labelledby`;
-- tombol tutup menerima fokus saat modal dibuka;
-- tombol `Escape` menutup modal;
-- `document.body.style.overflow` dikunci saat modal terbuka dan dikembalikan saat ditutup;
-- fokus dikembalikan ke tombol pemicu semula.
-
-## CTA
-
-Bagian penutup mengajak pengunjung menghubungi BMG dan mengarah ke halaman [Kontak](/pages/contact).
+- **Route:** `/about-us/our-team` → `src/pages/OurTeam.jsx`, dimuat lazy lewat `src/app/router.jsx`.
+- **Copy:** bundle `our-team` via `useStrings({ id, en, zh })`.
+- **Data:** array `teamMeta` lokal di `OurTeam.jsx`, digabung dengan `t.team` berdasarkan indeks.
+- **SEO:** judul dan tag OG global di `index.html`; tidak ada metadata per rute.
