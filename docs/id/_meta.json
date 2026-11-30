@@ -1,0 +1,31 @@
+[
+  {
+    "type": "section-header",
+    "label": "Pengantar"
+  },
+  "introduction",
+  "getting-started",
+  {
+    "type": "section-header",
+    "label": "Proyek"
+  },
+  "project-structure",
+  "architecture",
+  "configuration",
+  "styling",
+  "deployment",
+  {
+    "type": "dir",
+    "name": "pages",
+    "label": "Halaman",
+    "collapsible": true,
+    "collapsed": false
+  },
+  {
+    "type": "dir",
+    "name": "features",
+    "label": "Fitur",
+    "collapsible": true,
+    "collapsed": false
+  }
+]

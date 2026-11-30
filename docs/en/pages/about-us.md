@@ -1,20 +1,24 @@
-# About Us Page (`/about-us`)
+# About us page (`/about-us`)
 
-File: `src/AboutUs.jsx`
+Source: `src/pages/AboutUs.jsx`. Uses `PageHero` with an activity photograph and a breadcrumb of Home → About us.
 
-## Structure
+## Sections
 
-1. **Hero** – "ABOUT US" title with BMG description.
-2. **Who We Are** – BMG as a strategic partner + activity photo.
-3. **Stats** – 4 statistics (10+ events, 20+ brands & partners, 5+ years, 100K+ audience) with icons.
-4. **Team** – "People Behind Great Events" + team photo + "Meet the Team" button (mailto).
-5. **Values** – 3 cards: Mission, Vision, Values (Creativity, Integrity, Collaboration, Excellence, Result Driven).
-6. **Footer** – Footer specific to the About page.
+| Section | Content |
+| --- | --- |
+| Who we are | Introduction copy and an activity photo in a two-column grid |
+| Statistics | Four figures in a bordered strip, rendered with `AnimatedCounter` and positional Lucide icons |
+| Team | Photo, introduction, and a button linking to `/about-us/our-team` |
+| Vision & mission | A quoted vision block followed by three mission cards |
+| Values | Five value cards in a six-column grid (three at two columns, two at three columns) |
+| CTA | Closing call to action linking to `/services` |
 
-## Icons
+## Copy and icons
 
-The `AboutIcon` component renders SVG for: calendar, handshake, star, people, target, eye, diamond.
+All text comes from `useStrings({ id, en, zh })` with the `about-us` locale bundles. Icon arrays (`statIcons`, `missionIcons`, `valueIcons`) are positional: the locale owns the wording, while the component owns which Lucide icon appears at each index.
 
-## Header/Footer
+The statistics reuse the same `AnimatedCounter` component as the [Home page](/en/pages/home), so the numbers count up when their section is reached.
 
-This page uses its own header/footer (`AboutHeader`, `AboutFooter`), not `SiteChrome`.
+## Navigation
+
+The team button is the only route out of this page and points to [Our team](/en/pages/our-team). The closing CTA leads to [Services](/en/pages/services).

@@ -1,61 +1,48 @@
-# Project Structure
+# Project structure
 
-The BMG project is developed with React using a folder structure that separates components, pages, stylesheets, and assets.
+## Top-level layout
 
-## Folder Structure
-
-```
+```text
 project_BMG/
-├── index.html                 # HTML entry, meta, title
-├── package.json               # Dependencies & scripts
-├── vite.config.js             # Vite configuration
-├── README.md                  # README (default template)
-├── public/
-│   ├── favicon.svg
-│   └── icons.svg
-├── src/
-│   ├── main.jsx               # React entry point
-│   ├── App.jsx                # Home page + manual routing
-│   ├── App.css                # Home styling
-│   ├── index.css              # Global styling
-│   ├── AboutUs.jsx            # About Us page
-│   ├── AboutUs.css
-│   ├── Services.jsx           # Services page
-│   ├── Services.css
-│   ├── Portfolio.jsx          # Portfolio page
-│   ├── Portfolio.css
-│   ├── Contact.jsx            # Contact page
-│   ├── Contact.css
-│   ├── SiteChrome.jsx         # Shared header & footer
-│   ├── SiteChrome.css
-│   ├── LanguageProvider.jsx   # Language context
-│   ├── language.js            # createContext + useLanguage
-│   ├── LanguageSwitcher.jsx   # Language dropdown
-│   ├── useScrollReveal.js     # Scroll reveal animation
-│   └── assets/                # Assets (svg, png)
-├── docs/                      # VitePress documentation
-│   ├── .vitepress/
-│   │   └── config.js
-│   └── *.md
-└── dist/                      # Production build output
+├── src/                     Application source
+│   ├── app/router.jsx       Route definitions
+│   ├── layouts/             MainLayout (header, outlet, footer)
+│   ├── pages/               One component per route
+│   ├── components/          Shared UI and chrome
+│   ├── data/                Service and event catalogues, localization helper
+│   ├── i18n/                Language provider, switcher, hooks, locale bundles
+│   ├── assets/css/          Design tokens and component stylesheets
+│   ├── index.css            Tailwind entry point and import order
+│   └── main.jsx             React root
+├── public/                  Static files (logo, favicon, legacy HTML)
+├── docs/id/                 Indonesian documentation (default locale)
+├── docs/en/                 English documentation (served at /en/)
+├── rspress.config.ts        Rspress configuration
+├── vite.config.js           Vite configuration
+├── index.html               HTML shell and metadata
+└── .github/workflows/       GitHub Pages deployment workflow
 ```
 
-## Main Files
+## Source folders
 
-- `src/main.jsx` – Entry point, wraps `App` with `LanguageProvider` and `StrictMode`.
-- `src/App.jsx` – Main Home component and manual router based on `window.location.pathname`.
-- `src/App.css` – Home styling.
-- `src/index.css` – Global styling.
+| Folder | Contents |
+| --- | --- |
+| `src/app/` | `router.jsx`, which defines every route and the lazy page imports |
+| `src/layouts/` | `MainLayout.jsx`: skip link, header, `Suspense` outlet, footer, scroll handling |
+| `src/pages/` | Home, AboutUs, OurTeam, Services, ServiceDetail, Event, EventDetail, Compare, Contact, Help, FAQ, PrivacyPolicy, TermsCondition, NotFound |
+| `src/components/` | `ui.jsx`, `SiteChrome.jsx`, `Footer.jsx`, `AnimatedCounter.jsx`, `ProcessStepper.jsx`, `RouteFallback.jsx` |
+| `src/data/` | `services.js`, `events.js`, `localized.js`; the `event/` subfolder only holds a `.gitkeep` |
+| `src/i18n/` | `language.js`, `LanguageProvider.jsx`, `LanguageSwitcher.jsx`, `useStrings.js`, and `locale/{id,en,zh}/` |
+| `src/assets/css/` | `tokens.css`, `base.css`, `layout.css`, `typography.css`, `controls.css`, `surfaces.css`, `fallback.css`, `process.css`, `motion.css`, `docs.css`, `help.css`, `faq.css`, `chrome.css`, `animations.css` |
 
-## Page Components
+Each locale folder contains 15 bundles: about-us, common, compare, contact, event, event-detail, faq, help, home, not-found, our-team, privacy, service-detail, services, and terms.
 
-- `AboutUs.jsx` – About Us page.
-- `Services.jsx` – Services page.
-- `Portfolio.jsx` – Portfolio page.
-- `Contact.jsx` – Contact page.
+## Documentation and archive
 
-## Supporting Components
+`docs/id/` and `docs/en/` mirror the same page names. Rspress serves the Indonesian files at the root and the English files under `/en/`; see [Configuration](/en/configuration).
 
-- `SiteChrome.jsx` – Shared `SiteHeader` and `SiteFooter`, used by Services, Portfolio, Contact.
-- `LanguageProvider.jsx`, `language.js`, `LanguageSwitcher.jsx` – Multi-language system.
-- `useScrollReveal.js` – Element animation on scroll.
+The `classic/` folder is deliberately gitignored. It preserves the pre-redesign build and is not part of the committed source tree. The deployment workflow can still build it when the folder is present locally. The [Compare](/en/pages/compare) page displays it side by side with the current site.
+
+## Finding a page
+
+Start from the route table in [Architecture](/en/architecture), then open the matching file in `src/pages/`. Each page has a corresponding note under [Pages](/en/pages/home).

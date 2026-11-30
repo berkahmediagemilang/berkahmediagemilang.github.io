@@ -1,26 +1,36 @@
-# Home Page (`/`)
+# Home page (`/`)
 
-File: `src/App.jsx`
+Source: `src/pages/Home.jsx`. This is the index route, loaded as its own lazy chunk. It has no `PageHero`; the hero is part of the page itself.
 
-## Structure
+## Sections
 
-The home page consists of several sections:
+| Section | Content |
+| --- | --- |
+| Hero | Large headline, lead copy, "Explore Events" and "Contact Us" buttons, and three key figures |
+| About | Company introduction, four animated statistics, and an activity photograph |
+| Services | Four service cards from the home locale bundle, each linked to its `/services/:slug` detail route |
+| Work | Horizontal carousel of four featured projects, with previous/next controls |
+| Clients | Two `react-fast-marquee` rows of client wordmarks (JanSport, coway, LUMI, Serasa Bakehouse, tel-popek) |
+| Why BMG | Five reason cards with Lucide icons from the local `iconMap` |
+| Process | Six-step `ProcessStepper` (Discover, Strategize, Create, Produce, Execute, Amplify) |
+| Field stories | Photo carousel with arrow controls |
+| Event archive | Year-grouped timeline built from the shared event catalogue |
+| CTA | Closing call to action linking to `/about-us` |
 
-1. **Hero** – Large title "WE CREATE EXPERIENCES THAT MATTER.", BMG description, "Explore Our Work" and "Let's Work Together" buttons.
-2. **About** – BMG explanation, statistics (10+ events, 20+ brands, 5+ years, 100K+ audience).
-3. **Services** – 4 service cards (Event Planning, Production & Logistics, Media Buying, Digital & Social Media).
-4. **Work/Portfolio** – 4 featured projects linking to the Portfolio page.
-5. **Clients** – Text logos: JanSport, Coway, Lumi, Serasa Bakehouse, Tel-Popek.
-6. **Why BMG** – 5 reasons (Creative Thinking, Strategic Execution, Integrated Solutions, On-Ground Experience, Result-Driven).
-7. **Process** – 6 steps: Discover, Strategize, Create, Produce, Execute, Amplify.
-8. **Testimonial** – Client quote + 3 photos.
-9. **CTA** – "HAVE AN EVENT IN MIND?" with "Start a Project" button.
-10. **Footer** – Company info, links, services, contact.
+## Data and localization
 
-## Data
+Service titles from `src/data/services.js` are mapped back to their slugs with `serviceSlugByTitle`, so the localized cards on the home page still link to the correct detail pages. Event titles come from `src/data/events.js` via `localized(item.title, language)`. Page copy comes from `useStrings({ id, en, zh })` using `src/i18n/locale/{id,en,zh}/home.js`.
 
-Data arrays are defined in `App.jsx`: `images`, `services`, `projects`, `reasons`, `process`. Content is localized per language (ID/EN/ZH).
+Photographs are Unsplash URLs held in a local `images` object. Statistics are rendered with `AnimatedCounter`.
 
-## Header
+## Event archive behaviour
 
-The home header has inline nav (Home, About Us, Services, Portfolio) and a contact button, different from the `SiteHeader` used on other pages.
+`sortEventsByDateDesc()` orders events newest first, then groups them by year. An `IntersectionObserver` reveals each year group as it enters the viewport, and a scroll listener drives the vertical timeline progress line. Each year shows up to two events plus a "+N others" count.
+
+## Interactions
+
+The work and field carousels use `scrollBy` with smooth behaviour and `snap-x`. Client logos use two marquees: the top row moves left and the smaller bottom row moves right. See [Motion & animation](/en/features/motion).
+
+## Related documentation
+
+[Services](/en/pages/services) · [Event](/en/pages/event) · [About us](/en/pages/about-us)
