@@ -1,28 +1,30 @@
-# Services Page (`/services`)
+# Services page (`/services`)
 
-File: `src/Services.jsx`
+Source: `src/pages/Services.jsx`. Lists the shared service catalogue and describes the working approach.
 
-## Header/Footer
+## Service catalogue
 
-Uses `SiteHeader` (active="Services") and `SiteFooter` from `SiteChrome.jsx`.
+Cards are generated from `services` in `src/data/services.js`. Each card links to `/services/${service.slug}` and shows an image, category chip, number, localized title, short description, and a "Learn more" cue.
 
-## Service Catalog (6)
+| # | Slug | Category |
+| --- | --- | --- |
+| 01 | `event-planning` | Planning |
+| 02 | `event-production-logistics` | Production |
+| 03 | `media-buying` | Media |
+| 04 | `digital-social-media-amplification` | Digital |
+| 05 | `brand-activation` | Activation |
+| 06 | `talent-entertainment-management` | Talent |
 
-| No | Service | Category |
-|----|---------|----------|
-| 01 | Event Planning | Planning |
-| 02 | Event Production & Logistics | Production |
-| 03 | Media Buying | Media |
-| 04 | Digital & Social Media Amplification | Digital |
-| 05 | Brand Activation | Activation |
-| 06 | Talent & Entertainment Management | Talent |
+All catalogue fields are `{ id, en, zh }` objects resolved with `localized(field, language)` from `src/data/localized.js`.
 
-Each card shows number, category, image, title, and description.
+## Approach section
 
-## Work Approach (Our Approach)
+A dark section presents six numbered steps as an alternating timeline. The timeline uses `useInView(timelineRef, { once: true, amount: 0.2 })` from `motion/react`; a `useReducedMotion()` check reveals the timeline immediately when the visitor prefers reduced motion. Icons are assigned by index from a local `stepIcons` array.
 
-6 steps: Discover, Strategize, Create, Produce, Execute, Amplify — with icons and descriptions. Same as the process on the Home page.
+## Remaining sections
 
-## Localization
+The page opens with `PageHero` (Home → Services breadcrumb) and ends with a CTA to `/contact`. Section copy comes from the `services` locale bundles.
 
-Titles/categories/descriptions are localized for ID/EN/ZH. For EN, only descriptions are translated (titles stay in English); for ZH, titles, categories, and descriptions are translated.
+## Related documentation
+
+[Service detail](/en/pages/service-detail) · [Home page](/en/pages/home) · [Motion & animation](/en/features/motion)

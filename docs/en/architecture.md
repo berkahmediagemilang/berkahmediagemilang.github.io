@@ -1,37 +1,65 @@
 # Architecture
 
-## Routing
+## Entry point
 
-The project does not use React Router. Routing is done manually in `App.jsx` by reading `window.location.pathname`:
+`src/main.jsx` mounts the application in `StrictMode`. It wraps `RouterProvider` in `LanguageProvider` and imports `src/index.css`.
 
 ```jsx
-const path = window.location.pathname.replace(/\/$/, '') || '/'
-if (path === '/about-us') return <AboutUs />
-if (path === '/services') return <ServicesPage />
-if (path === '/portfolio') return <PortfolioPage />
-if (path === '/contact') return <ContactPage />
-// default: Home
+<StrictMode>
+  <LanguageProvider>
+    <RouterProvider router={router} />
+  </LanguageProvider>
+</StrictMode>
 ```
 
-Navigation between pages uses anchor tags `<a href="/...">` (full page navigation).
+## Routing
 
-## Language System
+`src/app/router.jsx` uses `createBrowserRouter`. The `basename` comes from `import.meta.env.BASE_URL`, with trailing slashes removed: `/` during local development and, for example, `/bmg/` on GitHub Pages.
 
-- Context: `LanguageContext` created in `language.js`, consumed via `useLanguage()`.
-- Provider: `LanguageProvider.jsx` stores the `language` state (default `id`), loads from `localStorage` (`bmg-language`), and saves again on change. It also sets `document.documentElement.lang`.
-- Switcher: `LanguageSwitcher.jsx` is a `<select>` with options `id`, `en`, `zh`.
-- Content is localized directly in components using the ternary `isIndonesian ? ... : isChinese ? ... : ...`.
+| Path | Component |
+| --- | --- |
+| `/` | `Home` |
+| `/about-us` | `AboutUs` |
+| `/about-us/our-team` | `OurTeam` |
+| `/services` | `Services` |
+| `/services/:slug` | `ServiceDetail` |
+| `/event` | `Event` |
+| `/event/:slug` | `EventDetail` |
+| `/portfolio` | `<Navigate to="/event" replace />` |
+| `/contact` | `Contact` |
+| `/privacy` | `PrivacyPolicy` |
+| `/terms` | `TermsCondition` |
+| `/help` | `Help` |
+| `/faq` | `FAQ` |
+| `/bandingkan` | `Compare` |
+| `*` | `NotFound` |
 
-Supported languages: Indonesian (`id`), English (`en`), Mandarin (`zh`).
+Every component route is declared as `Component: lazy(() => import('@/pages/...'))`, so each page is fetched as its own chunk. The redirect is the only route without a lazy component.
 
-## Chrome Components
+## Layout
 
-`SiteChrome.jsx` provides a shared `SiteHeader` and `SiteFooter` used by the Services, Portfolio, and Contact pages. The Home (`App.jsx`) and About Us (`AboutUs.jsx`) pages have their own header/footer.
+`MainLayout` is the parent route element. It renders a skip link, `SiteHeader`, a `<main>` element with `Suspense` around the `Outlet`, and the `Footer`. A location effect scrolls to a hash target when present and otherwise to the top of the page.
 
-## Scroll Reveal Animation
+Pages do not own the global navigation. Header and footer content comes from `SiteChrome.jsx` and `Footer.jsx`, with copy from the `common` locale bundle.
 
-`useScrollReveal.js` uses `IntersectionObserver` to add the `is-visible` class to elements entering the viewport. Target selectors are defined in the `revealSelectors` array. It also adds the `page-entering` class to `body`.
+## Language flow
 
-## State Management
+`LanguageProvider` reads `bmg-language` from localStorage, accepting only `en` and `zh`; anything else falls back to `id`. It writes the active code to `document.documentElement.lang` and back to localStorage.
 
-There is no global state management. Local state via `useState`/`useMemo` (e.g., portfolio filter, contact form status). Language preference is stored in Context + localStorage.
+Pages import their own three locale bundles and call `useStrings({ id, en, zh })`, which returns `bundle[language] ?? bundle.id`. Because the import lives in the page module, translated strings are included in that page's chunk rather than the entry bundle. Catalogue content from `src/data/` is localized at render time with `localized(field, language)` from `src/data/localized.js`. See [Multilanguage](/en/features/multilanguage).
+
+## Shared components
+
+`src/components/ui.jsx` provides `Wrap`, `Eyebrow`, `ButtonLink`, `SectionHead`, `PageHero`, and `Logo`. These supply the repeated structural classes (`.wrap`, `.section-head`, `.page-hero`, `.breadcrumb`, `.display-2`, `.h2`, `.lead`) described in [Styling](/en/styling). `Logo` uses `/bmg-logo.jpg` from `public/`.
+
+## Data layer
+
+- `src/data/services.js` exports six services with `slug`, `number`, `image`, and localized fields, plus `getServiceBySlug()`.
+- `src/data/events.js` exports fifteen events, `categoryLabels`, `formatEventDate()`, `sortEventsByDateDesc()`, `getRelatedEvents()`, and `getEventBySlug()`.
+- Detail pages render `NotFound` when a slug is unknown.
+
+The `guestStars` and `support` arrays in the event data are placeholder entries intended to be replaced with real names, roles, and photos.
+
+## Motion
+
+Animation is handled with `motion/react` hooks and components, CSS keyframes, and `IntersectionObserver` timelines. There is no global reveal hook in the current source; the older hook exists only in the gitignored `classic/` archive. See [Motion & animation](/en/features/motion).

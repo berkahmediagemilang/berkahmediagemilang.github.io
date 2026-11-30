@@ -7,7 +7,7 @@ Company profile site for **Berkah Media Gemilang (BMG)**, an event planning agen
 - **React 19** with **React Router 7** for routing
 - **Vite 8** for dev and build, with Rolldown vendor chunk splitting
 - **Tailwind CSS 4** for styling, plus a hand-written stylesheet layer under `src/assets/css/`
-- **VitePress 1.6** for documentation
+- **Rspress 2.1** for documentation (bilingual: Indonesian and English)
 - **Oxlint** for linting
 
 Runtime libraries: `motion`, `lucide-react`, `simple-icons`, `react-phone-number-input`, `react-countup`, `react-fast-marquee`.
@@ -61,6 +61,7 @@ Each page is a lazy route, so it ships as its own chunk and is fetched only when
 | `/terms` | Terms and conditions |
 | `/help` | Help centre |
 | `/faq` | FAQ |
+| `/bandingkan` | Classic vs. redesign comparison |
 | `*` | Not found |
 
 `/portfolio` redirects to `/event`.
@@ -86,17 +87,18 @@ Deep links such as `/about-us` keep working because the workflow copies `dist/in
 
 ## Documentation
 
-Docs live in `docs/` and are split into Indonesian (root) and English (`docs/en/`). Build and preview with:
+Docs are built with **Rspress** and configured in `rspress.config.ts` at the repo root. The Indonesian source lives in `docs/id/` (served at `/`) and the English source in `docs/en/` (served at `/en/`). Navigation and the sidebar are generated from `_nav.json` and `_meta.json` files inside each locale folder.
 
 ```bash
-npm run docs:dev
+npm run docs:dev     # docs dev server
+npm run docs:build   # static output in doc_build/
+npm run docs:preview # preview the built docs
 ```
 
-Docs are not part of the production build; the deploy workflow only builds the site.
+`BASE_PATH` is honoured the same way as for the main site, so the docs can be published under a project subpath. Docs are not part of the production build; the deploy workflow only builds the site.
 
 ## Notes
 
-- `dist/`, `docs/.vitepress/cache`, and `docs/.vitepress/dist` are gitignored build output.
+- `dist/` and `doc_build/` are gitignored build output.
 - Installed agent skills under `.agents/` are managed read-only by the Skills CLI; `skills-lock.json` pins their sources for reinstall.
 - See `AGENTS.md` for project conventions.
-- `docs/` still documents the pre-redesign structure in places (for example `docs/architecture.md` describes manual routing). Treat it as a work in progress rather than the source of truth.

@@ -1,31 +1,36 @@
-# Contact Page (`/contact`)
+# Contact page (`/contact`)
 
-File: `src/Contact.jsx`
+Source: `src/pages/Contact.jsx`. Combines a contact form with company details and a map link.
 
-## Header/Footer
+## Form fields
 
-Uses `SiteHeader` (active="Contact", contactPage) and `SiteFooter`.
+| Field | Control | Notes |
+| --- | --- | --- |
+| Name | Text input | Required, `autocomplete="name"` |
+| Email | Email input | Required, `autocomplete="email"` |
+| Phone | `react-phone-number-input` | `defaultCountry="ID"`, `international`, flags from `react-phone-number-input/flags`, calling code not editable |
+| Inquiry | Select | Event Planning (default), Event Production, Brand Activation, Media & Digital, plus a localized "Other" option |
+| Message | Textarea | Required |
 
-## Form
+Labels, placeholders, and helper text come from the `contact` locale bundles. The privacy note under the fields is replaced by a localized "sent" message after submission.
 
-"Send Us a Message" form with fields:
+## Submission behaviour
 
-- Full Name (required)
-- Email (required)
-- Phone Number (required) with country code dropdown (all countries, default +62)
-- Inquiry Type (Event Planning, Event Production, Brand Activation, Media & Digital, Other)
-- Message (required)
+```js
+window.location.href = `mailto:hello@bmg.co.id?subject=${subject}&body=${body}`
+setSent(true)
+```
 
-On submit, the `sent` state becomes `true` and shows a success message. **No data is sent to a backend** — UI feedback only.
+`handleSubmit` prevents the default action, reads values with `FormData`, URL-encodes a subject and body, opens the visitor's mail client, and marks the form as sent.
 
-## Contact Information
+:::warning
+There is no backend and no API endpoint. The form relies entirely on the visitor's mail application; a successful `mailto:` launch does not confirm that a message was delivered.
+:::
 
-- Address: Jl. Tamblong No.46, Kb. Pisang, Kec. Sumur Bandung, Bandung, Jawa Barat 40112
-- Email: hello@bmg.co.id
-- Phone/WhatsApp: +62 812-3456-7890
-- Business Hours: Monday–Friday, 09:00–18:00 WIB
-- Google Maps link to the office location.
+## Contact details
 
-## Localization
+The sidebar lists address, `hello@bmg.co.id`, `+62 812-3456-7890`, and opening hours. Email and phone are real links (`mailto:` and `tel:`). A stylised map tile links to Google Maps for Jl. Tamblong No. 46, Bandung.
 
-Labels, placeholders, and messages are localized for ID/EN/ZH. Country names in the phone code dropdown use `Intl.DisplayNames` based on the active language.
+## Related documentation
+
+[Help](/en/pages/help) · [FAQ](/en/pages/faq) · [Privacy policy](/en/pages/privacy)

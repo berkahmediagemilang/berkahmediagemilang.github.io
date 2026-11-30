@@ -23,9 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
-# VitePress generated output
-docs/.vitepress/cache
-docs/.vitepress/dist
+# Rspress generated output
+doc_build
 
 # Design-skill checker output (reports, crops)
 .taste-skill

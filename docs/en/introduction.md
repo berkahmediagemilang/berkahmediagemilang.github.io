@@ -1,30 +1,46 @@
 # Introduction
 
-## About the BMG Website
+## About the project
 
-**Berkah Media Gemilang (BMG)** is an event planning agency and creative partner based in Bandung. This website is a company profile designed to share company information, services, project portfolio, and contact details with visitors.
+**Berkah Media Gemilang (BMG)** is an event planner and creative agency based in Bandung, Indonesia. This repository holds the company profile website: a React application that presents the company, its services, a catalogue of past events, and contact information.
 
-The website is developed to be responsive, interactive, and to have a clean, easy-to-use interface.
+The site is trilingual. Indonesian is the default language; English and Mandarin are available through the language switcher in the site header.
 
-## Project Overview
+## What the site contains
 
-This project focuses on developing a company profile website with the following features:
+| Route | Purpose |
+| --- | --- |
+| `/` | Home page with company overview, services, clients, process, and an Event archive |
+| `/about-us` | Company story, statistics, vision, mission, and values |
+| `/about-us/our-team` | Team grid with detail dialogs |
+| `/services` | Catalogue of six services and the working approach |
+| `/services/:slug` | Detail page for one service |
+| `/event` | Filterable event grid and the Event archive timeline |
+| `/event/:slug` | Detail page for one event |
+| `/contact` | Contact form and company contact details |
+| `/help`, `/faq` | Support and frequently asked questions |
+| `/privacy`, `/terms` | Privacy policy and terms and conditions |
+| `/bandingkan` | Compare view of the classic and current designs |
 
-- Home page with hero, about, services, portfolio, clients, reasons, process, testimonial, and CTA.
-- About Us page with vision, mission, values, statistics, and team.
-- Services page with a catalog of 6 services and the work approach.
-- Portfolio page with event category filters.
-- Contact page with a form and contact information.
+`/portfolio` redirects to `/event`, and any unmatched path renders the Not Found page. See [Architecture](/en/architecture) for the routing setup.
 
-## Development Technologies
+## Development stack
 
-- **React.js 19** – Building the user interface.
-- **Vite 8** – Development server and build tool.
-- **JavaScript (ESM)** – Website logic and interactions.
-- **CSS** – Styling and layout per component.
-- **VitePress 1.6.4** – Project documentation.
-- **Oxlint** – Code linting.
+- **React 19** and **react-router-dom 7** for the interface and routing.
+- **Vite 8** for the dev server and production build, using Rolldown code splitting.
+- **Tailwind CSS 4** through `@tailwindcss/vite`, with design tokens in `@theme`.
+- **motion** for transitions, **react-countup** for statistics, and **react-fast-marquee** for client logos.
+- **Oxlint** for linting.
+- **Rspress 2.1.5** for this documentation.
 
-## Documentation Purpose
+## About these docs
 
-This documentation provides a comprehensive overview of the BMG website, including project structure, installation, page descriptions, features, styling, language configuration, and deployment.
+The documentation is split into three areas:
+
+1. Guides — [Getting started](/en/getting-started), [Project structure](/en/project-structure), [Architecture](/en/architecture), [Configuration](/en/configuration), [Styling](/en/styling), and [Deployment](/en/deployment).
+2. [Pages](/en/pages/home) — one page describing each real application route.
+3. [Features](/en/features/multilanguage) — the cross-cutting systems for language and animation.
+
+:::note
+The documentation was migrated from an earlier VitePress setup to Rspress. The home page now uses `pageType: home` rather than the previous `layout: home` frontmatter.
+:::

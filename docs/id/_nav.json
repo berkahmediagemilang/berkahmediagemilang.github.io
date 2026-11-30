@@ -1,0 +1,18 @@
+[
+  {
+    "text": "Beranda",
+    "link": "/"
+  },
+  {
+    "text": "Pengantar",
+    "link": "/introduction"
+  },
+  {
+    "text": "Memulai",
+    "link": "/getting-started"
+  },
+  {
+    "text": "Struktur",
+    "link": "/project-structure"
+  }
+]
