@@ -38,10 +38,18 @@
   }
 
   .logo__mark {
-    width: 26px;
-    height: 26px;
-    color: var(--color-accent-500);
+    width: 32px;
+    height: 32px;
     flex: none;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+
+  .logo__mark--img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
   }
 
   .logo__type {

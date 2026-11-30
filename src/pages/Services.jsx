@@ -1,5 +1,7 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Lightbulb, Play, Search, Settings, Target, TrendingUp } from 'lucide-react'
+import { useInView, useReducedMotion } from 'motion/react'
 import { ButtonLink, Eyebrow, PageHero, SectionHead, Wrap } from '@/components/ui.jsx'
 import { localized, services } from '@/data/services.js'
 import { useLanguage } from '@/i18n/language.js'
@@ -17,6 +19,10 @@ export default function Services() {
   const { language } = useLanguage()
   const t = useStrings({ id, en, zh })
   const local = (field) => localized(field, language)
+  const timelineRef = useRef(null)
+  const inView = useInView(timelineRef, { once: true, amount: 0.2 })
+  const reduceMotion = useReducedMotion()
+  const revealed = inView || reduceMotion
 
   return (
     <>
@@ -82,7 +88,10 @@ export default function Services() {
             eyebrow={t.approach.eyebrow}
             title={<>{t.approach.title.replace(t.approach.titleAccent, '')}<span className="text-accent-400">{t.approach.titleAccent}</span></>}
           />
-          <div className="timeline">
+          <div
+             className={`timeline timeline--reveal ${revealed ? 'is-visible' : ''}`}
+             ref={timelineRef}
+           >
             {t.approach.steps.map((step, index) => {
               const StepIcon = stepIcons[index]
               const side = index % 2 === 0 ? 'left' : 'right'

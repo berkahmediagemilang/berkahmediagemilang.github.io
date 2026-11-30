@@ -99,9 +99,9 @@ export function Logo({ light = false, className = '' }) {
       className={`logo ${light ? 'logo--light' : ''} ${className}`.trim()}
       aria-label="BMG: Beranda"
     >
-      <svg className="logo__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <path d="M32 7l6.2 18.8L57 32l-18.8 6.2L32 57l-6.2-18.8L7 32l18.8-6.2L32 7z" fill="currentColor" />
-      </svg>
+      <span className="logo__mark logo__mark--img">
+        <img src="/bmg-logo.jpg" alt="" aria-hidden="true" focusable="false" />
+      </span>
       <span className="logo__type">BMG</span>
     </Link>
   )
