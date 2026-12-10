@@ -1,6 +1,6 @@
 # Configuration
 
-All app commands live in `package.json`; docs settings live in `rspress.config.ts`. This page records what each setting does, not how to run the common commands — see [Quick start](/en/docs/quick-start) for that.
+All app commands live in `package.json`; docs settings live in `docs/.vitepress/config.js`. This page records what each setting does, not how to run the common commands — see [Quick start](/en/docs/quick-start) for that.
 
 ## Scripts
 
@@ -14,7 +14,7 @@ All app commands live in `package.json`; docs settings live in `rspress.config.t
 | `build:all` | `npm run build:classic && npm run build` |
 | `lint` | `oxlint` |
 | `preview` | `vite preview` |
-| `docs:dev` / `docs:build` / `docs:preview` | `rspress dev|build|preview docs` |
+| `docs:dev` / `docs:build` / `docs:preview` | `vitepress dev|build|preview docs` |
 
 ## Dependencies at a glance
 
@@ -29,7 +29,7 @@ All app commands live in `package.json`; docs settings live in `rspress.config.t
 | `motion` | `^14.10.1` |
 | `lucide-react`, `simple-icons` | `^1.70.0`, `^16.37.0` |
 | `react-phone-number-input`, `react-countup`, `react-fast-marquee` | `^3.4.18`, `^6.5.3`, `^1.6.5` |
-| `@rspress/core`, `rspress-plugin-mermaid` | `^2.1.5`, `^2.0.0` |
+| `vitepress`, `vitepress-plugin-mermaid`, `mermaid` | `^1.6.4`, `^2.0.17`, `^11.17.2` |
 
 `postcss` and `autoprefixer` are installed but unused: the project has no PostCSS configuration.
 
@@ -52,6 +52,6 @@ Rolldown code splitting defines six vendor groups. Higher priority wins when rul
 
 `index.html` sets `<html lang="id" data-type="service">`, the title `BMG | Berkah Media Gemilang`, a description, theme color `#0b1220`, favicon, OG image, and a `summary_large_image` Twitter card. Inter and Sora load from Google Fonts. No per-route title or description is injected at runtime.
 
-## Rspress
+## VitePress
 
-`rspress.config.ts` points Rspress at `docs/`, with `lang: 'id'`, two locales (`id`, `en`), the Mermaid plugin, and `outDir: 'doc_build'`. English internal links use the `/en/` prefix. The docs are not published by the Pages workflow; see [Deployment](/en/docs/deployment).
+`docs/.vitepress/config.js` points VitePress at `docs/`, with `lang: 'id'`, two locales (`id`, `en`), the Mermaid plugin, and `outDir: 'docs/.vitepress/dist'`. English internal links use the `/en/` prefix. The docs are not published by the Pages workflow; see [Deployment](/en/docs/deployment).

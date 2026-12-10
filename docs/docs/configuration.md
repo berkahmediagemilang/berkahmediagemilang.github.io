@@ -1,6 +1,6 @@
 # Konfigurasi
 
-Semua perintah aplikasi ada di `package.json`; pengaturan dokumentasi ada di `rspress.config.ts`. Halaman ini mencatat fungsi tiap pengaturan, bukan cara menjalankan perintah umum — untuk itu lihat [Mulai cepat](/docs/quick-start).
+Semua perintah aplikasi ada di `package.json`; pengaturan dokumentasi ada di `docs/.vitepress/config.js`. Halaman ini mencatat fungsi tiap pengaturan, bukan cara menjalankan perintah umum — untuk itu lihat [Mulai cepat](/docs/quick-start).
 
 ## Script
 
@@ -14,7 +14,7 @@ Semua perintah aplikasi ada di `package.json`; pengaturan dokumentasi ada di `rs
 | `build:all` | `npm run build:classic && npm run build` |
 | `lint` | `oxlint` |
 | `preview` | `vite preview` |
-| `docs:dev` / `docs:build` / `docs:preview` | `rspress dev|build|preview docs` |
+| `docs:dev` / `docs:build` / `docs:preview` | `vitepress dev|build|preview docs` |
 
 ## Dependensi sekilas
 
@@ -29,7 +29,7 @@ Semua perintah aplikasi ada di `package.json`; pengaturan dokumentasi ada di `rs
 | `motion` | `^14.10.1` |
 | `lucide-react`, `simple-icons` | `^1.70.0`, `^16.37.0` |
 | `react-phone-number-input`, `react-countup`, `react-fast-marquee` | `^3.4.18`, `^6.5.3`, `^1.6.5` |
-| `@rspress/core`, `rspress-plugin-mermaid` | `^2.1.5`, `^2.0.0` |
+| `vitepress`, `vitepress-plugin-mermaid`, `mermaid` | `^1.6.4` |
 
 `postcss` dan `autoprefixer` terpasang tetapi tidak dipakai: proyek ini tidak punya konfigurasi PostCSS.
 
@@ -52,6 +52,6 @@ Pemecahan kode Rolldown menentukan enam grup vendor. Prioritas lebih tinggi mena
 
 `index.html` menetapkan `<html lang="id" data-type="service">`, judul `BMG | Berkah Media Gemilang`, deskripsi, warna tema `#0b1220`, favicon, gambar OG, dan kartu Twitter `summary_large_image`. Inter dan Sora dimuat dari Google Fonts. Tidak ada judul atau deskripsi per rute yang disuntikkan saat runtime.
 
-## Rspress
+## VitePress
 
-`rspress.config.ts` mengarahkan Rspress ke `docs/`, dengan `lang: 'id'`, dua lokal (`id`, `en`), plugin Mermaid, dan `outDir: 'doc_build'`. Tautan internal Bahasa Indonesia memakai jalur tanpa prefiks. Dokumentasi tidak dipublikasikan oleh workflow Pages; lihat [Deployment](/docs/deployment).
+`docs/.vitepress/config.js` mengarahkan VitePress ke `docs/`, dengan `lang: 'id'`, dua lokal (`id`, `en`), plugin Mermaid, dan hasil build di `docs/.vitepress/dist/`. Tautan internal Bahasa Indonesia memakai jalur tanpa prefiks. Dokumentasi tidak dipublikasikan oleh workflow Pages; lihat [Deployment](/docs/deployment).

@@ -27,6 +27,6 @@ If you only need company information, start with [For Everyone](/en/for-everyone
 | Understand GitHub Pages output | [Deployment](/en/docs/deployment) |
 | Diagnose a broken page | [Troubleshooting](/en/docs/troubleshooting) |
 
-:::note
-The docs use Rspress 2.1.5 with a Mermaid plugin. Internal links in this locale always use the `/en/` prefix, and the documentation build is not part of the deploy workflow.
+::: info
+The docs use VitePress 1.6.4 with `vitepress-plugin-mermaid`. Internal links in this locale always use the `/en/` prefix, and the documentation build is not part of the deploy workflow.
 :::

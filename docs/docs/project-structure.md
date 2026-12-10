@@ -17,9 +17,9 @@ Halaman ini membantu menemukan file. Hanya pohon sumber yang tersimpan di git ya
 │   ├── index.css            Entry Tailwind dan urutan impor
 │   └── main.jsx             Root React
 ├── public/                  File statis (logo, favicon, HTML lama)
-├── docs/id/                 Docs Indonesia, dilayani di /
+├── docs/                    Docs Indonesia, dilayani di /
 ├── docs/en/                 Docs Inggris, dilayani di /en/
-├── rspress.config.ts        Konfigurasi dokumentasi
+├── docs/.vitepress/config.js Konfigurasi dokumentasi
 ├── vite.config.js           Konfigurasi aplikasi
 └── .github/workflows/       Workflow deployment Pages
 ```
@@ -42,10 +42,10 @@ Tiap folder lokal punya 15 bundle: about-us, common, compare, contact, event, ev
 
 | Folder | Pembaca |
 | --- | --- |
-| `docs/id/for-everyone/` | Pembaca umum; tanpa kode |
-| `docs/id/docs/` | Pengembang yang mengerjakan kode |
-| `docs/id/pages/` | Satu catatan per rute aplikasi |
-| `docs/id/changelog/` | Pekerjaan pengembangan terbaru |
+| `docs/for-everyone/` | Pembaca umum; tanpa kode |
+| `docs/docs/` | Pengembang yang mengerjakan kode |
+| `docs/pages/` | Satu catatan per rute aplikasi |
+| `docs/changelog/` | Pekerjaan pengembangan terbaru |
 
 `docs/en/` mencerminkan struktur yang sama. Bahasa Indonesia dilayani tanpa prefiks dan Inggris di `/en/`; lihat [Konfigurasi](/docs/configuration).
 

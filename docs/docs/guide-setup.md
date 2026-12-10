@@ -6,7 +6,7 @@ Panduan lengkap untuk menyiapkan pengembangan aplikasi dan dokumentasinya. Jika 
 
 | Kebutuhan | Perintah atau pengaturan |
 | --- | --- |
-| Node | 22 di CI; Rspress dan Vite 8 memerlukan `^20.19 || >=22.12` |
+| Node | 22 di CI; VitePress dan Vite 8 memerlukan `^20.19 || >=22.12` |
 | Pasang dependensi | `npm ci` |
 | Aplikasi | `npm run dev` |
 | Dokumentasi | `npm run docs:dev` |
@@ -34,7 +34,7 @@ Vite melayani di port 5173 dengan alias `@` yang menunjuk ke `src/`. Untuk memba
 npm run docs:dev
 ```
 
-Rspress membaca `docs/`, melayani Bahasa Indonesia di `/` dan Inggris di `/en/`, serta menulis build statis ke `doc_build/`. Hasil ini adalah artefak build dan masuk gitignore.
+VitePress membaca `docs/`, melayani Bahasa Indonesia di `/` dan Inggris di `/en/`, serta menulis build statis ke `docs/.vitepress/dist/`. Hasil ini adalah artefak build dan masuk gitignore.
 
 ## 4. Verifikasi perubahan
 

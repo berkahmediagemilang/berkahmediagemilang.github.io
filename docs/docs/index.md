@@ -27,6 +27,6 @@ Jika Anda hanya butuh informasi perusahaan, mulai dari [Untuk Semua](/for-everyo
 | Memahami hasil GitHub Pages | [Deployment](/docs/deployment) |
 | Mendiagnosis halaman yang rusak | [Pemecahan masalah](/docs/troubleshooting) |
 
-:::note
-Dokumentasi memakai Rspress 2.1.5 dengan plugin Mermaid. Tautan internal di lokal Indonesia memakai jalur tanpa prefiks, dan build dokumentasi tidak termasuk dalam workflow deploy.
+::: info
+Dokumentasi memakai VitePress 1.6.4 dengan `vitepress-plugin-mermaid`. Tautan internal di lokal Indonesia memakai jalur tanpa prefiks, dan build dokumentasi tidak termasuk dalam workflow deploy.
 :::

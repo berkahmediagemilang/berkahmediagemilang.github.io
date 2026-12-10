@@ -1,10 +1,10 @@
 ---
-pageType: home
+layout: home
+pageClass: docs-home
 
 hero:
-  name: "BMG Docs"
-  eyebrow: Project documentation
-  text: "Four sections, each written for a different reader: the public, developers, page maintainers, and the people tracking changes."
+  name: Project documentation
+  text: BMG Docs
   tagline: The Berkah Media Gemilang website, explained without the guesswork.
   actions:
     - theme: brand
@@ -18,65 +18,15 @@ features:
   - title: For Everyone
     details: Company, services, how we work, legal notes, and contact. No code, no file names.
     link: /en/for-everyone/
+    linkText: Start here
   - title: Docs
     details: Setup, architecture, configuration, styling, deployment, and troubleshooting for people working on the code.
     link: /en/docs/
+    linkText: Start here
   - title: Pages
     details: One short note per website route, with copy, data, and SEO details for maintainers.
     link: /en/pages/
-index:
-  eyebrow: Choose your path
-  title: Four sections. One clear job each.
-specs:
-  eyebrow: Under the hood
-  title: The stack behind the site.
-  note: Facts verified from package.json, vite.config.js, rspress.config.ts, and the deploy workflow.
-  groups:
-    - label: Application
-      items:
-        - term: UI
-          value: React 19 + React Router 7
-          url: https://react.dev/
-        - term: Build
-          value: Vite 8 + Rolldown
-          url: https://vite.dev/
-        - term: Styling
-          value: Tailwind CSS 4
-          url: https://tailwindcss.com/
-        - term: Locales
-          value: id / en / zh
-    - label: Documentation
-      items:
-        - term: Tool
-          value: Rspress 2.1.5
-          url: https://rspress.dev/
-        - term: Locales
-          value: id + en
-        - term: Diagrams
-          value: Mermaid
-          url: https://mermaid.js.org/
-        - term: Output
-          value: doc_build/
-  action:
-    text: Review configuration
-    link: /en/docs/configuration
-highlights:
-  eyebrow: By the numbers
-  title: What BMG brings to an event.
-  note: Figures from the service and event catalogues in src/data/, shown in three languages on the site.
-  items:
-    - value: "06"
-      label: Services
-      detail: From concept to promotion — used as one package or selected on their own.
-      link: /en/pages/services
-    - value: "15"
-      label: Events
-      detail: A dated archive with categories, locations, and related projects.
-      link: /en/pages/event
-    - value: "03"
-      label: Languages
-      detail: Indonesian, English, and Mandarin across every page.
-      link: /en/docs/multilanguage
+    linkText: Start here
 ---
 
 # BMG documentation
@@ -105,6 +55,55 @@ Older documentation mixed public information and developer notes on the same pag
 | Understand a specific screen | [Pages](/en/pages/) |
 | See what changed recently | [Changelog](/en/changelog/) |
 
-:::info
-The documentation itself is built with Rspress and written in two languages: Indonesian at `/` and English at `/en/`. It is not published to GitHub Pages; only the application build in `dist/` is deployed.
+::: info
+The documentation itself is built with [VitePress 1.6.4](https://vitepress.dev/) and written in two languages: Indonesian at `/` and English at `/en/`. It is not published to GitHub Pages; only the application build in `dist/` is deployed.
 :::
+
+## Choose your path {#bmg-index}
+
+Four sections. One clear job each.
+
+| # | Section | For whom | What it gives you |
+| --- | --- | --- | --- |
+| 01 | [For Everyone](/en/for-everyone/) | Clients, visitors, curious readers | Plain-language facts about BMG and how to get in touch |
+| 02 | [Docs](/en/docs/) | Developers and maintainers | Setup, code structure, systems, and deployment |
+| 03 | [Pages](/en/pages/) | Anyone changing a website page | One note per route, plus maintainer details |
+| 04 | [Changelog](/en/changelog/) | Maintainers | Recent work, newest first |
+
+## Under the hood {#bmg-specs}
+
+The stack behind the site.
+
+Facts verified from package.json, vite.config.js, `docs/.vitepress/config.js`, and the deploy workflow.
+
+### Application
+
+| Component | Detail |
+| --- | --- |
+| UI | [React 19 + React Router 7](https://react.dev/) |
+| Build | [Vite 8 + Rolldown](https://vite.dev/) |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com/) |
+| Locales | id / en / zh |
+
+### Documentation
+
+| Component | Detail |
+| --- | --- |
+| Tool | VitePress 1.6.4 |
+| Locales | id + en |
+| Diagrams | [Mermaid](https://mermaid.js.org/) |
+| Output | `docs/.vitepress/dist/` |
+
+[Review configuration](/en/docs/configuration)
+
+## By the numbers {#bmg-highlights}
+
+What BMG brings to an event.
+
+Figures from the service and event catalogues in `src/data/`, shown in three languages on the site.
+
+| Figure | Focus | Detail |
+| --- | --- | --- |
+| **[06](/en/pages/services)** | Services | From concept to promotion — used as one package or selected on their own. |
+| **[15](/en/pages/event)** | Events | A dated archive with categories, locations, and related projects. |
+| **[03](/en/docs/multilanguage)** | Languages | Indonesian, English, and Mandarin across every page. |

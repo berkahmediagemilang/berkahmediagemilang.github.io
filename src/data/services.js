@@ -14,7 +14,7 @@ export const services = [
     number: '01',
     image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85',
     category: { id: 'Planning', en: 'Planning', zh: '策划' },
-    title: { id: 'Event Planning', en: 'Event Planning', zh: '活动策划' },
+    title: { id: 'Perencanaan Event', en: 'Event Planning', zh: '活动策划' },
     text: {
       id: 'Perencanaan strategis dan konsep kreatif yang dirancang untuk menciptakan event bermakna dan berkesan.',
       en: 'Strategic planning and creative concepts designed to make every event meaningful and memorable.',
@@ -36,7 +36,7 @@ export const services = [
     number: '02',
     image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=85',
     category: { id: 'Production', en: 'Production', zh: '制作' },
-    title: { id: 'Event Production & Logistics', en: 'Event Production & Logistics', zh: '活动制作与物流' },
+    title: { id: 'Produksi & Logistik Event', en: 'Event Production & Logistics', zh: '活动制作与物流' },
     text: {
       id: 'Manajemen produksi end-to-end, pengadaan vendor, venue, peralatan, hingga eksekusi di lapangan.',
       en: 'End-to-end production management, vendor sourcing, venue, equipment, and on-site execution.',
@@ -58,7 +58,7 @@ export const services = [
     number: '03',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85',
     category: { id: 'Media', en: 'Media', zh: '媒体' },
-    title: { id: 'Media Buying', en: 'Media Buying', zh: '媒体投放' },
+    title: { id: 'Pembelian Media', en: 'Media Buying', zh: '媒体投放' },
     text: {
       id: 'Penempatan media yang tepat untuk memaksimalkan jangkauan dan efektivitas promosi event.',
       en: 'The right media placements to maximize your event promotion reach and effectiveness.',
@@ -80,7 +80,7 @@ export const services = [
     number: '04',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85',
     category: { id: 'Digital', en: 'Digital', zh: '数字' },
-    title: { id: 'Digital & Social Media Amplification', en: 'Digital & Social Media Amplification', zh: '数字与社交媒体推广' },
+    title: { id: 'Amplifikasi Digital & Media Sosial', en: 'Digital & Social Media Amplification', zh: '数字与社交媒体推广' },
     text: {
       id: 'Meningkatkan awareness event melalui kampanye digital, konten kreatif, dan engagement audiens.',
       en: 'Boosting event awareness through digital campaigns, creative content, and audience engagement.',
@@ -102,7 +102,7 @@ export const services = [
     number: '05',
     image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85',
     category: { id: 'Activation', en: 'Activation', zh: '活动' },
-    title: { id: 'Brand Activation', en: 'Brand Activation', zh: '品牌活动' },
+    title: { id: 'Aktivasi Brand', en: 'Brand Activation', zh: '品牌活动' },
     text: {
       id: 'Menghidupkan brand melalui pengalaman interaktif yang menarik perhatian dan menciptakan koneksi kuat dengan audiens.',
       en: 'Bringing brands to life through engaging interactive experiences that build strong audience connections.',
@@ -124,7 +124,7 @@ export const services = [
     number: '06',
     image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85',
     category: { id: 'Talent', en: 'Talent', zh: '艺人' },
-    title: { id: 'Talent & Entertainment Management', en: 'Talent & Entertainment Management', zh: '艺人与娱乐管理' },
+    title: { id: 'Manajemen Talent & Hiburan', en: 'Talent & Entertainment Management', zh: '艺人与娱乐管理' },
     text: {
       id: 'Menyediakan talent, MC, performer, hingga hiburan berkualitas yang sesuai dengan kebutuhan event Anda.',
       en: 'Providing talent, MCs, performers, and quality entertainment tailored to your event needs.',

@@ -6,7 +6,7 @@ A searchable list of four questions presented as native accordions. The page is 
 
 - A `PageHero` without a background image, followed by a tools row.
 - A search input with a live count such as "Showing {shown} of {total}".
-- Questions numbered with a two-digit prefix, each in a native `<details>` element.
+- Questions numbered with a two-digit prefix, each in a native ``<details>`` element.
 - An empty state with a contact button when no keyword matches.
 
 The four questions cover how to contact BMG, events outside Bandung, planning time (typically 2 to 8 weeks), and vendor coordination.

@@ -1,13 +1,14 @@
-/* Rspress theme overrides for BMG.
+/* VitePress theme overrides for BMG.
    Values mirror the application tokens in src/assets/css/tokens.css and the
    brand colours used by index.html, so the docs read like the main site. */
 
 :root {
-  --rp-c-brand: #2e6bec;          /* --color-brand-500 */
-  --rp-c-brand-dark: #1f5fe0;     /* --color-accent-600 */
-  --rp-c-brand-darker: #1748ad;
-  --rp-c-brand-light: #7ea6f5;
-  --rp-c-brand-lighter: #bcd2fb;
+  /* VitePress brand scale: 1 = links/text, 2 = hover, 3 = solid button bg. */
+  --vp-c-brand-1: #2e6bec;        /* --color-brand-500 */
+  --vp-c-brand-2: #1f5fe0;        /* --color-accent-600 */
+  --vp-c-brand-3: #1748ad;
+  --docs-brand-light: #7ea6f5;
+  --docs-brand-lighter: #bcd2fb;
 
   /* BMG signature palette from favicon.svg + the app's design tokens. */
   --docs-cream: #fffaf8;
@@ -15,65 +16,90 @@
   --docs-accent: #bd001a;
   --docs-accent-soft: #ff8a95;
 
-  --rp-c-bg: var(--docs-cream);
-  --rp-c-bg-alt: #ffffff;
-  --rp-c-bg-soft: #f3efe9;
-  --rp-c-bg-mute: #e9e3e0;
-  --rp-c-divider: #e9e3e0;
-  --rp-c-divider-light: #f0ebe5;
-  --rp-c-text-0: #060b17;         /* --color-ink-950 */
-  --rp-c-text-1: var(--docs-navy);
-  --rp-c-text-2: #33415c;
-  --rp-c-text-3: #5c6a82;
-  --rp-c-text-4: #5c6a82;
-  --rp-c-link: var(--rp-c-brand);
+  --vp-c-bg: var(--docs-cream);
+  --vp-c-bg-alt: #ffffff;
+  --vp-c-bg-soft: #f3efe9;
+  --docs-bg-mute: #e9e3e0;
 
-  --rp-home-background-bg: var(--docs-cream);
-  --rp-home-feature-bg: #ffffff;
-  --rp-home-feature-gap: 15px;
-  --rp-home-hero-secondary-color: var(--docs-accent);
+  --vp-c-divider: #e9e3e0;
+  --docs-divider-light: #f0ebe5;
+
+  --vp-c-text-1: #060b17;         /* --color-ink-950 */
+  --vp-c-text-2: var(--docs-navy);
+  --vp-c-text-3: #33415c;
+  --docs-text-subtle: #5c6a82;
+  --docs-link: var(--vp-c-brand-1);
+
+  --vp-home-hero-name-color: var(--docs-navy);
+  --vp-home-hero-name-background: transparent;
+  --docs-home-feature-bg: #ffffff;
+  --docs-home-feature-gap: 15px;
+  --docs-home-hero-secondary-color: var(--docs-accent);
+
+  --vp-font-family-base: Inter, sans-serif;
+  --docs-font-family-heading: Sora, Inter, sans-serif;
+  --docs-edge: clamp(24px, 5vw, 80px);
+  --vp-code-block-bg: #0b1220;
+
+  /* Aliases so the existing .docs-* and .mermaid rules need no edits. */
+  --rp-c-brand: var(--vp-c-brand-1);
+  --rp-c-brand-dark: var(--vp-c-brand-2);
+  --rp-c-brand-darker: var(--vp-c-brand-3);
+  --rp-c-brand-light: var(--docs-brand-light);
+  --rp-c-brand-lighter: var(--docs-brand-lighter);
+  --rp-c-bg: var(--vp-c-bg);
+  --rp-c-bg-alt: var(--vp-c-bg-alt);
+  --rp-c-bg-soft: var(--vp-c-bg-soft);
+  --rp-c-bg-mute: var(--docs-bg-mute);
+  --rp-c-divider: var(--vp-c-divider);
+  --rp-c-divider-light: var(--docs-divider-light);
+  --rp-c-text-0: var(--vp-c-text-1);
+  --rp-c-text-1: var(--vp-c-text-2);
+  --rp-c-text-2: var(--vp-c-text-3);
+  --rp-c-text-3: var(--docs-text-subtle);
+  --rp-c-text-4: var(--docs-text-subtle);
+  --rp-c-link: var(--docs-link);
+  --rp-home-background-bg: var(--vp-c-bg);
+  --rp-home-feature-bg: var(--docs-home-feature-bg);
+  --rp-home-feature-gap: var(--docs-home-feature-gap);
+  --rp-home-hero-secondary-color: var(--docs-home-hero-secondary-color);
   --rp-home-hero-title-bg: var(--docs-navy);
   --rp-home-hero-title-color: var(--docs-navy);
-
-  --rp-font-family-base: Inter, sans-serif;
-  --rp-font-family-heading: Sora, Inter, sans-serif;
-  --docs-edge: clamp(24px, 5vw, 80px);
-  --rp-code-block-bg: #0b1220;
+  --rp-font-family-base: var(--vp-font-family-base);
+  --rp-font-family-heading: var(--docs-font-family-heading);
+  --rp-code-block-bg: var(--vp-code-block-bg);
 }
 
-html.rp-dark,
-html.dark {
-  --rp-c-brand: #7ea6f5;
-  --rp-c-brand-dark: #bcd2fb;
-  --rp-c-brand-darker: #ffffff;
-  --rp-c-brand-light: #2e6bec;
-  --rp-c-brand-lighter: #1f5fe0;
+.dark {
+  --vp-c-brand-1: #7ea6f5;
+  --vp-c-brand-2: #5b8ff0;
+  --vp-c-brand-3: #2e6bec;
+  --docs-brand-light: #2e6bec;
+  --docs-brand-lighter: #1f5fe0;
 
   --docs-cream: #e7ecf4;
   --docs-navy: #0e1c33;
   --docs-accent: #ff6b7a;
   --docs-accent-soft: #ffb3bb;
 
-  --rp-c-bg: #0b1220;
-  --rp-c-bg-alt: #111c31;
-  --rp-c-bg-soft: #16233b;
-  --rp-c-bg-mute: #1e2c45;
-  --rp-c-divider: #24334f;
-  --rp-c-divider-light: #24334f;
-  --rp-c-text-0: #f7f8fa;
-  --rp-c-text-1: #e7ecf4;
-  --rp-c-text-2: #b8c4d8;
-  --rp-c-text-3: #94a3bd;
-  --rp-c-text-4: #94a3bd;
-  --rp-c-link: var(--rp-c-brand);
+  --vp-c-bg: #0b1220;
+  --vp-c-bg-alt: #111c31;
+  --vp-c-bg-soft: #16233b;
+  --docs-bg-mute: #1e2c45;
 
-  --rp-home-background-bg: #0b1220;
-  --rp-home-feature-bg: #111c31;
-  --rp-home-hero-secondary-color: var(--docs-accent);
-  --rp-home-hero-title-bg: var(--docs-navy);
+  --vp-c-divider: #24334f;
+  --docs-divider-light: #24334f;
+
+  --vp-c-text-1: #f7f8fa;
+  --vp-c-text-2: #e7ecf4;
+  --vp-c-text-3: #b8c4d8;
+  --docs-text-subtle: #94a3bd;
+
+  --vp-home-hero-name-color: #dbe7ff;
+  --docs-home-feature-bg: #111c31;
+  --vp-code-block-bg: #060b17;
+
   --rp-home-hero-title-color: #dbe7ff;
-
-  --rp-code-block-bg: #060b17;
 }
 
 /* Editorial home: a masthead on the first screen, then a numbered index. */
@@ -538,4 +564,51 @@ html.dark {
   .docs-highlights__link:hover {
     transform: none;
   }
+}
+
+/* The custom home blocks are now Markdown sections on a VitePress home page. */
+.docs-home .VPHome {
+  margin-bottom: 0;
+}
+
+.docs-home .vp-doc {
+  max-width: 72rem;
+  padding-inline: var(--docs-edge);
+}
+
+.docs-home .vp-doc > h2 {
+  margin-top: clamp(48px, 6vw, 88px);
+  padding-top: 20px;
+  border-top: 1px solid var(--vp-c-divider);
+  font: 700 clamp(24px, 3vw, 36px) / 1.1 var(--docs-font-family-heading);
+  letter-spacing: -0.02em;
+}
+
+.docs-home .vp-doc > h2::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 14px;
+  background: var(--docs-accent);
+  transform: rotate(45deg);
+}
+
+.docs-home .vp-doc > h3 {
+  margin-top: 32px;
+  font: 700 12px / 1 var(--vp-font-family-base);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+
+.docs-home #bmg-highlights {
+  color: var(--docs-cream);
+  background: var(--docs-navy);
+  border-top: 4px solid var(--docs-accent);
+  padding: 20px 24px;
+}
+
+.docs-home #bmg-highlights + table th {
+  color: var(--docs-accent-soft);
 }

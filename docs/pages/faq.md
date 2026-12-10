@@ -6,7 +6,7 @@ Daftar empat pertanyaan yang bisa dicari, ditampilkan sebagai akordion native. H
 
 - `PageHero` tanpa gambar latar, diikuti baris alat bantu.
 - Kolom pencarian dengan hitungan langsung, seperti "Menampilkan {shown} dari {total}".
-- Pertanyaan bernomor awal dua digit, masing-masing di elemen `<details>` native.
+- Pertanyaan bernomor awal dua digit, masing-masing di elemen ``<details>`` native.
 - Kondisi kosong dengan tombol kontak saat tidak ada kata kunci yang cocok.
 
 Keempat pertanyaan mencakup cara menghubungi BMG, acara di luar Bandung, waktu perencanaan (biasanya 2 sampai 8 minggu), dan koordinasi vendor.

@@ -8,8 +8,8 @@ Jalur terpendek dari klon baru ke situs yang berjalan dan situs dokumentasi yang
 | --- | --- |
 | Runtime | Node 22 (CI memakai Node 22) |
 | URL aplikasi | `http://localhost:5173` |
-| URL dokumentasi | Server dev Rspress, dijalankan oleh `npm run docs:dev` |
-| Hasil build | `dist/` untuk aplikasi, `doc_build/` untuk dokumentasi |
+| URL dokumentasi | Server dev VitePress, dijalankan oleh `npm run docs:dev` |
+| Hasil build | `dist/` untuk aplikasi, `docs/.vitepress/dist/` untuk dokumentasi |
 
 ## Pasang dan jalankan
 
@@ -28,7 +28,7 @@ npm run docs:build
 npm run docs:preview
 ```
 
-Konfigurasi Rspress ada di `rspress.config.ts` di root. Dokumentasi Bahasa Indonesia di `docs/id/` dilayani di `/`, dokumentasi Inggris di `docs/en/` di `/en/`.
+Konfigurasi VitePress ada di `docs/.vitepress/config.js`. Dokumentasi Bahasa Indonesia di `docs/` dilayani di `/`, dokumentasi Inggris di `docs/en/` di `/en/`.
 
 ## Semua perintah dalam satu tabel
 
@@ -38,8 +38,8 @@ Konfigurasi Rspress ada di `rspress.config.ts` di root. Dokumentasi Bahasa Indon
 | `npm run build` | Membangun aplikasi ke `dist/` |
 | `npm run lint` | Menjalankan Oxlint |
 | `npm run preview` | Meninjau hasil build aplikasi |
-| `npm run docs:dev` | Menjalankan server dev Rspress |
-| `npm run docs:build` | Membangun dokumentasi ke `doc_build/` |
+| `npm run docs:dev` | Menjalankan server dev VitePress |
+| `npm run docs:build` | Membangun dokumentasi ke `docs/.vitepress/dist/` |
 | `npm run tunnel` | Membuka port 5173 lewat ngrok |
 | `npm run dev:classic` / `npm run build:classic` | Situs arsip opsional di `classic/` |
 

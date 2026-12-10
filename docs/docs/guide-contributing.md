@@ -17,7 +17,7 @@ Ini adalah daftar serah terima pekerjaan untuk mengubah website BMG. Diandaikan 
 - Jaga naskah halaman tetap sejalan di `id`, `en`, dan `zh`; `useStrings()` dan `localized()` jatuh ke Bahasa Indonesia.
 - Perbarui catatan yang sesuai di [Halaman](/pages/) saat sebuah rute, sumber naskahnya, atau sumber datanya berubah.
 - Tautan docs Indonesia memakai jalur tanpa prefiks; prefiks `/en/` dipakai untuk versi Inggris.
-- Jangan masukkan `dist/` dan `doc_build/` ke commit — keduanya artefak build.
+- Jangan masukkan `dist/` dan `docs/.vitepress/dist/` ke commit — keduanya artefak build.
 - Ganti data tamu dan mitra placeholder pada data acara hanya dengan informasi yang terverifikasi.
 
 ## Verifikasi lokal

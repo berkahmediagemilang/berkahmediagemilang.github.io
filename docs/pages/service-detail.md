@@ -4,7 +4,7 @@ Satu data layanan yang dirender dari katalog bersama. Slug berasal dari URL; slu
 
 ## Yang bisa ditemukan
 
-- `PageHero` dengan gambar layanan, breadcrumb Beranda → Layanan → judul, eyebrow "Layanan <nomor>", dan deskripsi singkat.
+- `PageHero` dengan gambar layanan, breadcrumb Beranda → Layanan → judul, eyebrow "Layanan `<nomor>`", dan deskripsi singkat.
 - Bagian ringkasan dengan foto potret, chip kategori, teks panjang, dan daftar hasil kerja.
 - Tautan kembali "Semua layanan" serta CTA penutup ke Kontak.
 

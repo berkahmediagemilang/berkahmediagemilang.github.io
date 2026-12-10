@@ -4,7 +4,7 @@ One service record rendered from the shared catalogue. The slug comes from the U
 
 ## What you can find
 
-- A `PageHero` with the service image, a Home → Services → title breadcrumb, an eyebrow of "Service <number>", and the short description.
+- A `PageHero` with the service image, a Home → Services → title breadcrumb, an eyebrow of "Service `<number>`", and the short description.
 - An overview with a portrait image, category chip, long text, and a checklist of deliverables.
 - An "All services" back link and a closing CTA to Contact.
 

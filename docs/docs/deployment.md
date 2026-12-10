@@ -47,10 +47,10 @@ npm run docs:build
 npm run docs:preview
 ```
 
-Rspress memakai `rspress.config.ts`, membaca `docs/`, melayani Bahasa Indonesia di `/` dan Inggris di `/en/`, serta menulis `doc_build/`.
+VitePress memakai `docs/.vitepress/config.js`, membaca `docs/`, melayani Bahasa Indonesia di `/` dan Inggris di `/en/`, serta menulis `docs/.vitepress/dist/`.
 
 :::warning
-`doc_build/` adalah artefak build yang masuk gitignore. Ini bukan folder `dist/` yang diunggah ke Pages, dan workflow deploy tidak membangun dokumentasi.
+`docs/.vitepress/dist/` adalah artefak build yang masuk gitignore. Ini bukan folder `dist/` yang diunggah ke Pages, dan workflow deploy tidak membangun dokumentasi.
 :::
 
 ## Pemeriksaan produksi lokal

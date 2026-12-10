@@ -17,9 +17,9 @@ This page locates files. It describes the committed source tree only; the archiv
 │   ├── index.css            Tailwind entry and import order
 │   └── main.jsx             React root
 ├── public/                  Static files (logo, favicon, legacy HTML)
-├── docs/id/                 Indonesian docs, served at /
+├── docs/                    Indonesian docs at the root, served at /
 ├── docs/en/                 English docs, served at /en/
-├── rspress.config.ts        Docs configuration
+├── docs/.vitepress/config.js Docs configuration
 ├── vite.config.js           App configuration
 └── .github/workflows/       Pages deployment workflow
 ```
@@ -47,7 +47,7 @@ Each locale folder has 15 bundles: about-us, common, compare, contact, event, ev
 | `docs/en/pages/` | One note per application route |
 | `docs/en/changelog/` | Recent development work |
 
-`docs/id/` mirrors the same structure. Indonesian is served without a prefix and English under `/en/`; see [Configuration](/en/docs/configuration).
+Indonesian files at the `docs/` root mirror the same structure. Indonesian is served without a prefix and English under `/en/`; see [Configuration](/en/docs/configuration).
 
 :::info
 The `classic/` archive is intentionally gitignored. The deploy workflow builds it only when it exists locally, and the [Compare](/en/pages/compare) page shows it beside the current site.

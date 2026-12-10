@@ -37,4 +37,4 @@ Service and event fields are `{ id, en, zh }` objects resolved with `localized(f
 
 `LanguageSwitcher.jsx` is a custom dropdown using `AnimatePresence` and `motion.div`, not a native select. Options are Bahasa Indonesia / ID, English / EN, and 中文 / ZH; a document-level listener closes the menu on outside clicks.
 
-For the docs, Rspress serves `docs/id/` without a prefix and `docs/en/` under `/en/`. See [Configuration](/en/docs/configuration) and [Motion](/en/docs/motion).
+For the docs, VitePress serves Indonesian at `/` from the `docs/` root and `docs/en/` under `/en/`. See [Configuration](/en/docs/configuration) and [Motion](/en/docs/motion).

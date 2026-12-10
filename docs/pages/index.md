@@ -32,4 +32,4 @@ Gunakan [Arsitektur](/docs/architecture) untuk tabel rute dan [Untuk Semua](/for
 - **Route:** tidak ada — ini indeks bagian Halaman, bukan layar aplikasi.
 - **Copy:** hanya file ini; tidak punya bundle lokal.
 - **Data:** tidak ada; tabel di atas bersifat statis.
-- **SEO:** metadata docs berasal dari `rspress.config.ts`; tag global aplikasi ada di `index.html`.
+- **SEO:** metadata docs berasal dari `docs/.vitepress/config.js`; tag global aplikasi ada di `index.html`.

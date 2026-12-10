@@ -3,7 +3,7 @@
   "plugins": ["react", "oxc"],
   "ignorePatterns": [
     "dist/**",
-    "doc_build/**",
+    "docs/.vitepress/**",
     "public/classic/**",
     "classic/**"
   ],

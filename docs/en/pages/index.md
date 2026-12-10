@@ -32,4 +32,4 @@ Use [Architecture](/en/docs/architecture) for the route table and [For Everyone]
 - **Route:** none — this is the index of the Pages section, not an application screen.
 - **Copy:** this file only; it has no locale bundle.
 - **Data:** none; the tables above are static.
-- **SEO:** docs metadata comes from `rspress.config.ts`; the app's global tags live in `index.html`.
+- **SEO:** docs metadata comes from `docs/.vitepress/config.js`; the app's global tags live in `index.html`.

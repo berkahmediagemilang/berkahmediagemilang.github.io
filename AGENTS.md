@@ -3,7 +3,7 @@
 ## Project
 
 - Stack: React 19 + Vite 8 + Tailwind CSS 4 + React Router 7.
-- Source: `src/`, static assets: `public/`, docs (Rspress): `docs/` (`docs/id/`, `docs/en/`), config at `rspress.config.ts`.
+- Source: `src/`, static assets: `public/`, docs (VitePress): `docs/` (Indonesian at root, English in `docs/en/`), config at `docs/.vitepress/config.js`.
 - Commands: `npm run dev`, `npm run build`, `npm run lint` (oxlint), `npm run preview`.
 
 ## Installed Skills (UI/UX/Design)

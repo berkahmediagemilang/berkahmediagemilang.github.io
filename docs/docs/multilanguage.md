@@ -37,4 +37,4 @@ Field layanan dan acara adalah objek `{ id, en, zh }` yang diselesaikan dengan `
 
 `LanguageSwitcher.jsx` adalah dropdown kustom memakai `AnimatePresence` dan `motion.div`, bukan `<select>` native. Pilihannya Bahasa Indonesia / ID, English / EN, dan 中文 / ZH; listener di level dokumen menutup menu saat klik di luar.
 
-Untuk dokumentasi, Rspress melayani `docs/id/` tanpa prefiks dan `docs/en/` di `/en/`. Lihat [Konfigurasi](/docs/configuration) dan [Animasi](/docs/motion).
+Untuk dokumentasi, VitePress melayani `docs/` tanpa prefiks dan `docs/en/` di `/en/`. Lihat [Konfigurasi](/docs/configuration) dan [Animasi](/docs/motion).

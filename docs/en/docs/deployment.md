@@ -47,10 +47,10 @@ npm run docs:build
 npm run docs:preview
 ```
 
-Rspress uses `rspress.config.ts`, reads `docs/`, serves Indonesian at `/` and English at `/en/`, and writes `doc_build/`.
+VitePress uses `docs/.vitepress/config.js`, reads `docs/`, serves Indonesian at `/` and English at `/en/`, and writes `docs/.vitepress/dist/`.
 
 :::warning
-`doc_build/` is a gitignored build artifact. It is not the `dist/` folder uploaded to Pages, and the deploy workflow does not build the docs.
+`docs/.vitepress/dist/` is a gitignored build artifact. It is not the `dist/` folder uploaded to Pages, and the deploy workflow does not build the docs.
 :::
 
 ## Local production check

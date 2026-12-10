@@ -17,7 +17,7 @@ This is the handoff checklist for changing the BMG website. It assumes you have 
 - Keep page copy in step across `id`, `en`, and `zh`; `useStrings()` and `localized()` fall back to Indonesian.
 - Update the matching note under [Pages](/en/pages/) when a route, its copy source, or its data source changes.
 - Use the `/en/` prefix for English docs links; the unprefixed root belongs to Indonesian.
-- Leave `dist/` and `doc_build/` out of commits — both are build artifacts.
+- Leave `dist/` and `docs/.vitepress/dist/` out of commits — both are build artifacts.
 - Replace placeholder guest and partner details in event data only with verified information.
 
 ## Verify locally

@@ -7,7 +7,7 @@ Company profile site for **Berkah Media Gemilang (BMG)**, an event planning agen
 - **React 19** with **React Router 7** for routing
 - **Vite 8** for dev and build, with Rolldown vendor chunk splitting
 - **Tailwind CSS 4** for styling, plus a hand-written stylesheet layer under `src/assets/css/`
-- **Rspress 2.1** for documentation (bilingual: Indonesian and English)
+- **VitePress 1.6** for documentation (bilingual: Indonesian and English)
 - **Oxlint** for linting
 
 Runtime libraries: `motion`, `lucide-react`, `simple-icons`, `react-phone-number-input`, `react-countup`, `react-fast-marquee`.
@@ -87,11 +87,11 @@ Deep links such as `/about-us` keep working because the workflow copies `dist/in
 
 ## Documentation
 
-Docs are built with **Rspress** and configured in `rspress.config.ts` at the repo root. The Indonesian source lives in `docs/id/` (served at `/`) and the English source in `docs/en/` (served at `/en/`). Navigation and the sidebar are generated from `_nav.json` and `_meta.json` files inside each locale folder.
+Docs are built with **VitePress** and configured in `docs/.vitepress/config.js`. Indonesian content lives at the root of `docs/` (served at `/`) and English content in `docs/en/` (served at `/en/`). Navigation and sidebars are defined in the config for both locales.
 
 ```bash
 npm run docs:dev     # docs dev server
-npm run docs:build   # static output in doc_build/
+npm run docs:build   # static output in docs/.vitepress/dist/
 npm run docs:preview # preview the built docs
 ```
 
@@ -99,6 +99,6 @@ npm run docs:preview # preview the built docs
 
 ## Notes
 
-- `dist/` and `doc_build/` are gitignored build output.
+- `dist/` and `docs/.vitepress/dist/` are gitignored build output.
 - Installed agent skills under `.agents/` are managed read-only by the Skills CLI; `skills-lock.json` pins their sources for reinstall.
 - See `AGENTS.md` for project conventions.

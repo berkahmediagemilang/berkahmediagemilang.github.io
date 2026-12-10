@@ -6,7 +6,7 @@ A complete setup for developing the application and its documentation. If you on
 
 | Need | Command or setting |
 | --- | --- |
-| Node | 22 in CI; Rspress and Vite 8 require `^20.19 || >=22.12` |
+| Node | 22 in CI; VitePress and Vite 8 require `^20.19 || >=22.12` |
 | Install | `npm ci` |
 | App | `npm run dev` |
 | Docs | `npm run docs:dev` |
@@ -34,7 +34,7 @@ Vite serves on port 5173 with the `@` alias pointing at `src/`. To share the loc
 npm run docs:dev
 ```
 
-Rspress reads `docs/`, serves Indonesian at `/` and English at `/en/`, and writes the static build to `doc_build/`. The output is a build artifact and is gitignored.
+VitePress reads `docs/`, serves Indonesian at `/` and English at `/en/`, and writes the static build to `docs/.vitepress/dist/`. The output is a build artifact and is gitignored.
 
 ## 4. Verify a change
 

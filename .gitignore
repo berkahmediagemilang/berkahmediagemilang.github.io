@@ -23,7 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 
-# Rspress generated output
+# VitePress generated output
+docs/.vitepress/cache
+docs/.vitepress/dist
+
+# Legacy Rspress output left over from the previous docs tool
 doc_build
 
 # Design-skill checker output (reports, crops)
